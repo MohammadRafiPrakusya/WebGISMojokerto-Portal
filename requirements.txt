@@ -1,0 +1,14 @@
+streamlit>=1.49.0
+psycopg2-binary>=2.9.9
+SQLAlchemy>=2.0.30
+geopandas>=1.0.0
+shapely>=2.0.5
+pyogrio>=0.9.0
+folium>=0.17.0
+streamlit-folium>=0.22.0
+python-dotenv>=1.0.1
+requests>=2.32.0
+pandas>=2.2.2
+matplotlib>=3.9.0
+Pillow>=10.4.0
+reportlab>=4.2.0

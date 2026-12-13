@@ -1,0 +1,189 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-07T07:32:43Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "node",
+      "id": 2371575519,
+      "lat": -7.4645794,
+      "lon": 112.451225,
+      "tags": {
+        "amenity": "hospital",
+        "name": "Kamar Medika"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2875732333,
+      "lat": -7.4777551,
+      "lon": 112.4315612,
+      "tags": {
+        "amenity": "hospital",
+        "name": "Rumah Sakit Rekso Waluyo"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2875745010,
+      "lat": -7.4808435,
+      "lon": 112.4350463,
+      "tags": {
+        "building": "hospital",
+        "name": "Rumah Sakit Gatoel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9753358355,
+      "lat": -7.4638846,
+      "lon": 112.4604288,
+      "tags": {
+        "amenity": "clinic",
+        "name": "Puskesmas Kedundung"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13946703909,
+      "lat": -7.4616749,
+      "lon": 112.4241977,
+      "tags": {
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "Puskesmas Pulorejo",
+        "operator": "Ministry of Health",
+        "operator:en": "Ministry of Health",
+        "operator:id": "Kementerian Kesehatan",
+        "operator:type": "government",
+        "operator:wikidata": "Q12490745"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13951196525,
+      "lat": -7.463224,
+      "lon": 112.4436725,
+      "tags": {
+        "addr:street": "Jalan Sawo",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Puskesmas Gedongan"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13951196529,
+      "lat": -7.4590538,
+      "lon": 112.4447034,
+      "tags": {
+        "addr:street": "Jalan Lawu Raya",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Puskesmas Wates"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14078882869,
+      "lat": -7.4951245,
+      "lon": 112.4609602,
+      "tags": {
+        "amenity": "hospital",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "name": "Klinik PPNI",
+        "opening_hours": "Mo-Su 07:00-22:00",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14394902890,
+      "lat": -7.4801797,
+      "lon": 112.4231887,
+      "tags": {
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "Puskesmas Bloto"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14407924801,
+      "lat": -7.4923793,
+      "lon": 112.4347673,
+      "tags": {
+        "addr:street": "Jalan Garuda",
+        "amenity": "clinic",
+        "name": "Klinik Rohima",
+        "opening_hours": "Mo-Su 08:00-20:00"
+      }
+    },
+    {
+      "type": "way",
+      "id": 628068136,
+      "center": {
+        "lat": -7.4684878,
+        "lon": 112.4367845
+      },
+      "tags": {
+        "amenity": "hospital",
+        "check_date": "2026-06-21",
+        "healthcare": "hospital",
+        "name": "RSI Hasanah Muhammadiyah"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1058738838,
+      "center": {
+        "lat": -7.4884786,
+        "lon": 112.4154634
+      },
+      "tags": {
+        "addr:city": "Kota Mojokerto",
+        "addr:district": "Prajurit Kulon",
+        "addr:housenumber": "96",
+        "addr:postcode": "61328",
+        "addr:province": "Jawa Timur",
+        "addr:street": "Jalan Citra Surodinawan Estate",
+        "addr:subdistrict": "Surodinawan",
+        "alt_name": "Dokter Gigi Mojokerto",
+        "amenity": "dentist",
+        "building": "yes",
+        "contact:facebook": "https://www.facebook.com/profile.php?id=61590718978717#",
+        "contact:instagram": "https://www.instagram.com/smilodental.id/",
+        "description": "Fasilitas ruang ber-AC, area bermain anak, serta minum dan snack gratis untuk pasien.",
+        "email": "praktikdrgshafira@gmail.com",
+        "healthcare": "dentist",
+        "healthcare:speciality": "dentistry;dentist;orthodontics;dental;psa;bleaching",
+        "mobile": "+62 851 9555 5993",
+        "name": "Dokter Gigi Mojokerto - Smilo Dental Care",
+        "official_name": "Smilo Dental Care",
+        "opening_hours": "Mo-Su 10:00-20:00",
+        "operator": "Smilo Dental Care",
+        "payment:cash": "yes",
+        "payment:qris": "yes",
+        "website": "https://smilodental.id",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1581818538,
+      "center": {
+        "lat": -7.4804467,
+        "lon": 112.4351867
+      },
+      "tags": {
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Rumah Sakit Gatoel"
+      }
+    }
+  ]
+}

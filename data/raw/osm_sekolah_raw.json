@@ -1,0 +1,513 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-07T07:32:43Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "node",
+      "id": 2371555826,
+      "lat": -7.4622391,
+      "lon": 112.4478561,
+      "tags": {
+        "amenity": "school",
+        "name": "SMP Negeri 9"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2371575514,
+      "lat": -7.4579413,
+      "lon": 112.4528987,
+      "tags": {
+        "amenity": "school",
+        "name": "SMK Taman Siswa"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2875745009,
+      "lat": -7.4806254,
+      "lon": 112.4330722,
+      "tags": {
+        "building": "school",
+        "name": "SMP Negeri 8"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2875752853,
+      "lat": -7.462612,
+      "lon": 112.4385928,
+      "tags": {
+        "building": "school",
+        "name": "SMA Negeri 3 Mojokerto"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6654333586,
+      "lat": -7.4656357,
+      "lon": 112.4572969,
+      "tags": {
+        "addr:housenumber": "01",
+        "addr:postcode": "61316",
+        "addr:street": "Jalan Al-Azhar",
+        "amenity": "school",
+        "email": "admin@alazhar.id",
+        "name": "Yayasan Pendidikan Al-Azhar",
+        "opening_hours": "Mo-Fr 07:00-15:00; Sa 07:00-14:00",
+        "operator": "KH. Ma'shum Maulani",
+        "phone": "+62 813-3334-44406",
+        "website": "https://alazhar.id/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7608802555,
+      "lat": -7.4693256,
+      "lon": 112.4564398,
+      "tags": {
+        "name": "SMKN 1 MOJOKERTO",
+        "note": "SMKN 1 Mojokerto"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8887131271,
+      "lat": -7.492326,
+      "lon": 112.4407987,
+      "tags": {
+        "amenity": "school",
+        "name": "SMP Muhammadiyah Plus Mojokerto"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11782288837,
+      "lat": -7.4955642,
+      "lon": 112.4236379,
+      "tags": {
+        "amenity": "school",
+        "name": "MAN 2 Mojokerto (Sooko)"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11782294226,
+      "lat": -7.4976199,
+      "lon": 112.4226012,
+      "tags": {
+        "amenity": "school",
+        "name": "SMAN 1 Sooko"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13945133237,
+      "lat": -7.4603832,
+      "lon": 112.4224521,
+      "tags": {
+        "addr:city": "Mojokerto",
+        "addr:neighbourhood": "Pulokulon",
+        "addr:province": "Jawa Timur",
+        "addr:street": "Jalan Pendidikan",
+        "amenity": "school",
+        "education": "school",
+        "name": "SMP Negeri 6 Kota Mojokerto"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13946703904,
+      "lat": -7.4648499,
+      "lon": 112.4231378,
+      "tags": {
+        "addr:neighbourhood": "Balongcangkring 1",
+        "addr:street": "Jalan Raya Pulorejo",
+        "amenity": "school",
+        "education": "school",
+        "name": "SMK Negeri 1 Kota Mojokerto"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13946703906,
+      "lat": -7.460851,
+      "lon": 112.4244719,
+      "tags": {
+        "addr:street": "Jalan Pulorejo 2",
+        "amenity": "school",
+        "education": "school",
+        "name": "SD Negeri Pulorejo 1"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13946703907,
+      "lat": -7.4612999,
+      "lon": 112.4243565,
+      "tags": {
+        "addr:street": "Jalan Pulorejo 2",
+        "amenity": "school",
+        "education": "school",
+        "name": "SD Negeri Pulorejo 2"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13949151755,
+      "lat": -7.4820081,
+      "lon": 112.4117261,
+      "tags": {
+        "addr:street": "Jalan Kemasan",
+        "amenity": "school",
+        "education": "school",
+        "grades": "1-6",
+        "name": "SDN Blooto"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13949544254,
+      "lat": -7.4772907,
+      "lon": 112.4464773,
+      "tags": {
+        "amenity": "school",
+        "education": "school",
+        "name": "SDN Meri"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13949604557,
+      "lat": -7.483137,
+      "lon": 112.4451931,
+      "tags": {
+        "amenity": "school",
+        "education": "school",
+        "name": "SMP Negeri 5 Kota Mojokerto"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13949604558,
+      "lat": -7.484365,
+      "lon": 112.444848,
+      "tags": {
+        "amenity": "school",
+        "education": "school",
+        "grades": "10-12",
+        "name": "MA Permata",
+        "operator": "Yayasan Permata Mojokerto",
+        "operator:type": "private",
+        "religion": "muslim"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13949604559,
+      "lat": -7.4844454,
+      "lon": 112.4441764,
+      "tags": {
+        "amenity": "school",
+        "education": "school",
+        "grades": "1-6",
+        "name": "MI Permata",
+        "operator": "Yayasan Permata Mojokerto",
+        "operator:type": "private",
+        "religion": "muslim"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13949604560,
+      "lat": -7.4843598,
+      "lon": 112.4453472,
+      "tags": {
+        "amenity": "school",
+        "education": "school",
+        "grades": "1-6",
+        "name": "SD Islam Terpadu Permata",
+        "operator": "Yayasan Permata Mojokerto",
+        "operator:type": "private",
+        "religion": "muslim"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13951082227,
+      "lat": -7.4689742,
+      "lon": 112.4299372,
+      "tags": {
+        "amenity": "school",
+        "education": "school",
+        "grades": "7-9",
+        "name": "SMP Islam Brawijaya",
+        "religion": "muslim"
+      }
+    },
+    {
+      "type": "way",
+      "id": 228324430,
+      "center": {
+        "lat": -7.47168,
+        "lon": 112.4399936
+      },
+      "tags": {
+        "amenity": "school",
+        "name": "SDN Balongsari 6"
+      }
+    },
+    {
+      "type": "way",
+      "id": 283552913,
+      "center": {
+        "lat": -7.4827051,
+        "lon": 112.4391102
+      },
+      "tags": {
+        "amenity": "school",
+        "name": "SMA Negeri 1 PURI"
+      }
+    },
+    {
+      "type": "way",
+      "id": 448440269,
+      "center": {
+        "lat": -7.4677964,
+        "lon": 112.4471274
+      },
+      "tags": {
+        "addr:full": "Jalan Benteng Pancasila",
+        "amenity": "school",
+        "name": "SMA PGRI Kota Mojokerto",
+        "school:type_idn": "sma"
+      }
+    },
+    {
+      "type": "way",
+      "id": 448475107,
+      "center": {
+        "lat": -7.4572813,
+        "lon": 112.4485768
+      },
+      "tags": {
+        "amenity": "school",
+        "name": "SDN Wates 6",
+        "school:type_idn": "sd"
+      }
+    },
+    {
+      "type": "way",
+      "id": 448475110,
+      "center": {
+        "lat": -7.4578572,
+        "lon": 112.4447355
+      },
+      "tags": {
+        "amenity": "school",
+        "name": "SMA Negeri 2 Kota Mojokerto",
+        "school:type_idn": "sma"
+      }
+    },
+    {
+      "type": "way",
+      "id": 464635339,
+      "center": {
+        "lat": -7.4714968,
+        "lon": 112.4400725
+      },
+      "tags": {
+        "building": "school",
+        "name": "SDN Balongsari 1"
+      }
+    },
+    {
+      "type": "way",
+      "id": 464635340,
+      "center": {
+        "lat": -7.4718436,
+        "lon": 112.4399034
+      },
+      "tags": {
+        "building": "school",
+        "name": "SDN Balongsari 2"
+      }
+    },
+    {
+      "type": "way",
+      "id": 464635341,
+      "center": {
+        "lat": -7.4718511,
+        "lon": 112.440127
+      },
+      "tags": {
+        "building": "school",
+        "name": "SDN Balongsari 2"
+      }
+    },
+    {
+      "type": "way",
+      "id": 464635342,
+      "center": {
+        "lat": -7.4716187,
+        "lon": 112.4398246
+      },
+      "tags": {
+        "building": "school",
+        "name": "SDN Balongsari 7"
+      }
+    },
+    {
+      "type": "way",
+      "id": 464635344,
+      "center": {
+        "lat": -7.4687881,
+        "lon": 112.4398343
+      },
+      "tags": {
+        "building": "school"
+      }
+    },
+    {
+      "type": "way",
+      "id": 464635345,
+      "center": {
+        "lat": -7.468765,
+        "lon": 112.4400793
+      },
+      "tags": {
+        "building": "school"
+      }
+    },
+    {
+      "type": "way",
+      "id": 464635349,
+      "center": {
+        "lat": -7.4690727,
+        "lon": 112.4402062
+      },
+      "tags": {
+        "amenity": "school",
+        "name": "SMP Negeri 1 Kota Mojokerto"
+      }
+    },
+    {
+      "type": "way",
+      "id": 638905741,
+      "center": {
+        "lat": -7.4644159,
+        "lon": 112.4333821
+      },
+      "tags": {
+        "addr:city": "Mojokerto",
+        "addr:postcode": "61318",
+        "addr:street": "Jalan Jenderal Achmad Yani",
+        "amenity": "school",
+        "name": "SMP Negeri 2 Kota Mojokerto"
+      }
+    },
+    {
+      "type": "way",
+      "id": 638905746,
+      "center": {
+        "lat": -7.4716781,
+        "lon": 112.4402108
+      },
+      "tags": {
+        "building": "school",
+        "name": "SDN Balongsari 8"
+      }
+    },
+    {
+      "type": "way",
+      "id": 926302205,
+      "center": {
+        "lat": -7.4690653,
+        "lon": 112.4331186
+      },
+      "tags": {
+        "amenity": "school",
+        "barrier": "wall",
+        "name": "SDN Sentanan"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1005461756,
+      "center": {
+        "lat": -7.4806158,
+        "lon": 112.4330322
+      },
+      "tags": {
+        "amenity": "school"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1006344542,
+      "center": {
+        "lat": -7.4729856,
+        "lon": 112.4464308
+      },
+      "tags": {
+        "building": "school",
+        "building:levels": "3",
+        "name": "SMP Islam Terpadu Permata"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1299192578,
+      "center": {
+        "lat": -7.4782475,
+        "lon": 112.4566938
+      },
+      "tags": {
+        "amenity": "school",
+        "name": "TPQ NURUS SALAM"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1523136601,
+      "center": {
+        "lat": -7.4655827,
+        "lon": 112.4377364
+      },
+      "tags": {
+        "amenity": "school",
+        "education": "school",
+        "name": "SDN Purwotengah"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1533167828,
+      "center": {
+        "lat": -7.4892387,
+        "lon": 112.4132582
+      },
+      "tags": {
+        "building": "school",
+        "name": "Pondok Pesantren Sigromilir"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1533167829,
+      "center": {
+        "lat": -7.4838005,
+        "lon": 112.4147259
+      },
+      "tags": {
+        "addr:street": "Kemasan Gang 2",
+        "building": "school",
+        "name": "Pondok Pesantren Miftakhul Hikmah Blooto"
+      }
+    }
+  ]
+}

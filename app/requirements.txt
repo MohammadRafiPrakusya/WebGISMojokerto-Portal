@@ -1,0 +1,2 @@
+# Referensi dependensi utama di root repository (sesuai struktur penyerahan tugas IIG)
+-r ../requirements.txt

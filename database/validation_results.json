@@ -1,0 +1,854 @@
+{
+  "validation": {
+    "postgis_version": "POSTGIS=\"3.7.0 3.7.0\" [EXTENSION] PGSQL=\"190\" GEOS=\"3.15.1-CAPI-1.21.2\" PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=C:\\Windows\\ServiceProfiles\\NetworkService\\AppData\\Local/proj DATABASE_PATH=C:\\Program Files\\PostgreSQL\\19\\share\\contrib\\postgis-3.7\\proj\\proj.db\" (compiled against PROJ 9.8.1) LIBXML=\"2.12.5\" LIBJSON=\"0.16\" LIBPROTOBUF=\"1.2.1\" WAGYU=\"0.5.0 (Internal)\"",
+    "spatial_tables": [
+      {
+        "table": "batas_kecamatan",
+        "rows": 3,
+        "invalid_geom": 0,
+        "srid": 4326,
+        "geom_type": "MULTIPOLYGON",
+        "pk": [
+          "id"
+        ],
+        "gist_indexes": [
+          "idx_batas_kecamatan_geom"
+        ]
+      },
+      {
+        "table": "jaringan_jalan",
+        "rows": 2302,
+        "invalid_geom": 0,
+        "srid": 4326,
+        "geom_type": "LINESTRING",
+        "pk": [
+          "id"
+        ],
+        "gist_indexes": [
+          "idx_jaringan_jalan_geom"
+        ]
+      },
+      {
+        "table": "sekolah",
+        "rows": 29,
+        "invalid_geom": 0,
+        "srid": 4326,
+        "geom_type": "POINT",
+        "pk": [
+          "id"
+        ],
+        "gist_indexes": [
+          "idx_sekolah_geom"
+        ]
+      },
+      {
+        "table": "faskes",
+        "rows": 10,
+        "invalid_geom": 0,
+        "srid": 4326,
+        "geom_type": "POINT",
+        "pk": [
+          "id"
+        ],
+        "gist_indexes": [
+          "idx_faskes_geom"
+        ]
+      }
+    ],
+    "metadata_rows": 4
+  },
+  "queries": {
+    "query_1_count_per_kecamatan": {
+      "columns": [
+        "kode_kecamatan",
+        "nama_kecamatan",
+        "luas_km2",
+        "total_sekolah",
+        "jumlah_sd",
+        "jumlah_smp",
+        "jumlah_sma",
+        "jumlah_smk",
+        "total_faskes",
+        "jumlah_rs",
+        "jumlah_puskesmas",
+        "jumlah_klinik",
+        "total_fasilitas_publik",
+        "kepadatan_fasilitas_per_km2"
+      ],
+      "row_count": 3,
+      "rows": [
+        {
+          "kode_kecamatan": "35.76.02",
+          "nama_kecamatan": "Magersari",
+          "luas_km2": "8.43",
+          "total_sekolah": 13,
+          "jumlah_sd": 6,
+          "jumlah_smp": 2,
+          "jumlah_sma": 3,
+          "jumlah_smk": 2,
+          "total_faskes": 4,
+          "jumlah_rs": 1,
+          "jumlah_puskesmas": 3,
+          "jumlah_klinik": 0,
+          "total_fasilitas_publik": 17,
+          "kepadatan_fasilitas_per_km2": "2.02"
+        },
+        {
+          "kode_kecamatan": "35.76.03",
+          "nama_kecamatan": "Kranggan",
+          "luas_km2": "4.65",
+          "total_sekolah": 10,
+          "jumlah_sd": 5,
+          "jumlah_smp": 4,
+          "jumlah_sma": 1,
+          "jumlah_smk": 0,
+          "total_faskes": 3,
+          "jumlah_rs": 3,
+          "jumlah_puskesmas": 0,
+          "jumlah_klinik": 0,
+          "total_fasilitas_publik": 13,
+          "kepadatan_fasilitas_per_km2": "2.80"
+        },
+        {
+          "kode_kecamatan": "35.76.01",
+          "nama_kecamatan": "Prajurit Kulon",
+          "luas_km2": "7.40",
+          "total_sekolah": 6,
+          "jumlah_sd": 3,
+          "jumlah_smp": 2,
+          "jumlah_sma": 0,
+          "jumlah_smk": 1,
+          "total_faskes": 3,
+          "jumlah_rs": 0,
+          "jumlah_puskesmas": 2,
+          "jumlah_klinik": 1,
+          "total_fasilitas_publik": 9,
+          "kepadatan_fasilitas_per_km2": "1.22"
+        }
+      ]
+    },
+    "query_2_filter_kecamatan_magersari": {
+      "columns": [
+        "tipe_fasilitas",
+        "id",
+        "nama",
+        "kategori",
+        "alamat",
+        "nama_kecamatan",
+        "latitude",
+        "longitude"
+      ],
+      "row_count": 17,
+      "rows": [
+        {
+          "tipe_fasilitas": "Fasilitas Kesehatan",
+          "id": 4,
+          "nama": "Puskesmas Gedongan",
+          "kategori": "Puskesmas",
+          "alamat": "Jalan Sawo",
+          "nama_kecamatan": "Magersari",
+          "latitude": "-7.463224",
+          "longitude": "112.443673"
+        },
+        {
+          "tipe_fasilitas": "Fasilitas Kesehatan",
+          "id": 5,
+          "nama": "Puskesmas Kedundung",
+          "kategori": "Puskesmas",
+          "alamat": "-",
+          "nama_kecamatan": "Magersari",
+          "latitude": "-7.463885",
+          "longitude": "112.460429"
+        },
+        {
+          "tipe_fasilitas": "Fasilitas Kesehatan",
+          "id": 6,
+          "nama": "Puskesmas Wates",
+          "kategori": "Puskesmas",
+          "alamat": "Jalan Lawu Raya",
+          "nama_kecamatan": "Magersari",
+          "latitude": "-7.459054",
+          "longitude": "112.444703"
+        },
+        {
+          "tipe_fasilitas": "Fasilitas Kesehatan",
+          "id": 7,
+          "nama": "Kamar Medika",
+          "kategori": "Rumah Sakit",
+          "alamat": "-",
+          "nama_kecamatan": "Magersari",
+          "latitude": "-7.464579",
+          "longitude": "112.451225"
+        },
+        {
+          "tipe_fasilitas": "Sekolah",
+          "id": 11,
+          "nama": "SDN Balongsari 1",
+          "kategori": "SD",
+          "alamat": "-",
+          "nama_kecamatan": "Magersari",
+          "latitude": "-7.471497",
+          "longitude": "112.440073"
+        },
+        {
+          "tipe_fasilitas": "Sekolah",
+          "id": 12,
+          "nama": "SDN Balongsari 2",
+          "kategori": "SD",
+          "alamat": "-",
+          "nama_kecamatan": "Magersari",
+          "latitude": "-7.471844",
+          "longitude": "112.439903"
+        },
+        {
+          "tipe_fasilitas": "Sekolah",
+          "id": 13,
+          "nama": "SDN Balongsari 6",
+          "kategori": "SD",
+          "alamat": "-",
+          "nama_kecamatan": "Magersari",
+          "latitude": "-7.471680",
+          "longitude": "112.439994"
+        },
+        {
+          "tipe_fasilitas": "Sekolah",
+          "id": 14,
+          "nama": "SDN Balongsari 7",
+          "kategori": "SD",
+          "alamat": "-",
+          "nama_kecamatan": "Magersari",
+          "latitude": "-7.471619",
+          "longitude": "112.439825"
+        },
+        {
+          "tipe_fasilitas": "Sekolah",
+          "id": 15,
+          "nama": "SDN Balongsari 8",
+          "kategori": "SD",
+          "alamat": "-",
+          "nama_kecamatan": "Magersari",
+          "latitude": "-7.471678",
+          "longitude": "112.440211"
+        },
+        {
+          "tipe_fasilitas": "Sekolah",
+          "id": 16,
+          "nama": "SDN Wates 6",
+          "kategori": "SD",
+          "alamat": "-",
+          "nama_kecamatan": "Magersari",
+          "latitude": "-7.457281",
+          "longitude": "112.448577"
+        },
+        {
+          "tipe_fasilitas": "Sekolah",
+          "id": 17,
+          "nama": "SMA Negeri 2 Kota Mojokerto",
+          "kategori": "SMA",
+          "alamat": "-",
+          "nama_kecamatan": "Magersari",
+          "latitude": "-7.457857",
+          "longitude": "112.444736"
+        },
+        {
+          "tipe_fasilitas": "Sekolah",
+          "id": 18,
+          "nama": "SMA Negeri 3 Mojokerto",
+          "kategori": "SMA",
+          "alamat": "-",
+          "nama_kecamatan": "Magersari",
+          "latitude": "-7.462612",
+          "longitude": "112.438593"
+        },
+        {
+          "tipe_fasilitas": "Sekolah",
+          "id": 19,
+          "nama": "SMA PGRI Kota Mojokerto",
+          "kategori": "SMA",
+          "alamat": "Jalan Benteng Pancasila",
+          "nama_kecamatan": "Magersari",
+          "latitude": "-7.467796",
+          "longitude": "112.447127"
+        },
+        {
+          "tipe_fasilitas": "Sekolah",
+          "id": 20,
+          "nama": "SMK Taman Siswa",
+          "kategori": "SMK",
+          "alamat": "-",
+          "nama_kecamatan": "Magersari",
+          "latitude": "-7.457941",
+          "longitude": "112.452899"
+        },
+        {
+          "tipe_fasilitas": "Sekolah",
+          "id": 21,
+          "nama": "SMKN 1 MOJOKERTO",
+          "kategori": "SMK",
+          "alamat": "-",
+          "nama_kecamatan": "Magersari",
+          "latitude": "-7.469326",
+          "longitude": "112.456440"
+        },
+        {
+          "tipe_fasilitas": "Sekolah",
+          "id": 22,
+          "nama": "SMP Negeri 1 Kota Mojokerto",
+          "kategori": "SMP",
+          "alamat": "-",
+          "nama_kecamatan": "Magersari",
+          "latitude": "-7.469073",
+          "longitude": "112.440206"
+        },
+        {
+          "tipe_fasilitas": "Sekolah",
+          "id": 23,
+          "nama": "SMP Negeri 9",
+          "kategori": "SMP",
+          "alamat": "-",
+          "nama_kecamatan": "Magersari",
+          "latitude": "-7.462239",
+          "longitude": "112.447856"
+        }
+      ]
+    },
+    "query_3a_radius_1000m_pairs": {
+      "columns": [
+        "sekolah_id",
+        "nama_sekolah",
+        "jenjang",
+        "kecamatan_sekolah",
+        "faskes_id",
+        "nama_faskes",
+        "jenis_faskes",
+        "jarak_meter"
+      ],
+      "row_count": 39,
+      "rows": [
+        {
+          "sekolah_id": 4,
+          "nama_sekolah": "SDN Purwotengah",
+          "jenjang": "SD",
+          "kecamatan_sekolah": "Kranggan",
+          "faskes_id": 1,
+          "nama_faskes": "RSI Hasanah Muhammadiyah",
+          "jenis_faskes": "Rumah Sakit",
+          "jarak_meter": "338.0"
+        },
+        {
+          "sekolah_id": 4,
+          "nama_sekolah": "SDN Purwotengah",
+          "jenjang": "SD",
+          "kecamatan_sekolah": "Kranggan",
+          "faskes_id": 4,
+          "nama_faskes": "Puskesmas Gedongan",
+          "jenis_faskes": "Puskesmas",
+          "jarak_meter": "705.3"
+        },
+        {
+          "sekolah_id": 5,
+          "nama_sekolah": "SDN Sentanan",
+          "jenjang": "SD",
+          "kecamatan_sekolah": "Kranggan",
+          "faskes_id": 1,
+          "nama_faskes": "RSI Hasanah Muhammadiyah",
+          "jenis_faskes": "Rumah Sakit",
+          "jarak_meter": "409.7"
+        },
+        {
+          "sekolah_id": 5,
+          "nama_sekolah": "SDN Sentanan",
+          "jenjang": "SD",
+          "kecamatan_sekolah": "Kranggan",
+          "faskes_id": 3,
+          "nama_faskes": "Rumah Sakit Rekso Waluyo",
+          "jenis_faskes": "Rumah Sakit",
+          "jarak_meter": "976.3"
+        },
+        {
+          "sekolah_id": 8,
+          "nama_sekolah": "SMP Negeri 2 Kota Mojokerto",
+          "jenjang": "SMP",
+          "kecamatan_sekolah": "Kranggan",
+          "faskes_id": 1,
+          "nama_faskes": "RSI Hasanah Muhammadiyah",
+          "jenis_faskes": "Rumah Sakit",
+          "jarak_meter": "586.4"
+        },
+        {
+          "sekolah_id": 10,
+          "nama_sekolah": "SMP Negeri 8",
+          "jenjang": "SMP",
+          "kecamatan_sekolah": "Kranggan",
+          "faskes_id": 2,
+          "nama_faskes": "Rumah Sakit Gatoel",
+          "jenis_faskes": "Rumah Sakit",
+          "jarak_meter": "234.2"
+        },
+        {
+          "sekolah_id": 10,
+          "nama_sekolah": "SMP Negeri 8",
+          "jenjang": "SMP",
+          "kecamatan_sekolah": "Kranggan",
+          "faskes_id": 3,
+          "nama_faskes": "Rumah Sakit Rekso Waluyo",
+          "jenis_faskes": "Rumah Sakit",
+          "jarak_meter": "358.6"
+        },
+        {
+          "sekolah_id": 11,
+          "nama_sekolah": "SDN Balongsari 1",
+          "jenjang": "SD",
+          "kecamatan_sekolah": "Magersari",
+          "faskes_id": 1,
+          "nama_faskes": "RSI Hasanah Muhammadiyah",
+          "jenis_faskes": "Rumah Sakit",
+          "jarak_meter": "492.4"
+        },
+        {
+          "sekolah_id": 11,
+          "nama_sekolah": "SDN Balongsari 1",
+          "jenjang": "SD",
+          "kecamatan_sekolah": "Magersari",
+          "faskes_id": 4,
+          "nama_faskes": "Puskesmas Gedongan",
+          "jenis_faskes": "Puskesmas",
+          "jarak_meter": "997.5"
+        },
+        {
+          "sekolah_id": 12,
+          "nama_sekolah": "SDN Balongsari 2",
+          "jenjang": "SD",
+          "kecamatan_sekolah": "Magersari",
+          "faskes_id": 1,
+          "nama_faskes": "RSI Hasanah Muhammadiyah",
+          "jenis_faskes": "Rumah Sakit",
+          "jarak_meter": "506.2"
+        },
+        {
+          "sekolah_id": 13,
+          "nama_sekolah": "SDN Balongsari 6",
+          "jenjang": "SD",
+          "kecamatan_sekolah": "Magersari",
+          "faskes_id": 1,
+          "nama_faskes": "RSI Hasanah Muhammadiyah",
+          "jenis_faskes": "Rumah Sakit",
+          "jarak_meter": "500.1"
+        },
+        {
+          "sekolah_id": 14,
+          "nama_sekolah": "SDN Balongsari 7",
+          "jenjang": "SD",
+          "kecamatan_sekolah": "Magersari",
+          "faskes_id": 1,
+          "nama_faskes": "RSI Hasanah Muhammadiyah",
+          "jenis_faskes": "Rumah Sakit",
+          "jarak_meter": "482.2"
+        },
+        {
+          "sekolah_id": 15,
+          "nama_sekolah": "SDN Balongsari 8",
+          "jenjang": "SD",
+          "kecamatan_sekolah": "Magersari",
+          "faskes_id": 1,
+          "nama_faskes": "RSI Hasanah Muhammadiyah",
+          "jenis_faskes": "Rumah Sakit",
+          "jarak_meter": "517.2"
+        },
+        {
+          "sekolah_id": 16,
+          "nama_sekolah": "SDN Wates 6",
+          "jenjang": "SD",
+          "kecamatan_sekolah": "Magersari",
+          "faskes_id": 6,
+          "nama_faskes": "Puskesmas Wates",
+          "jenis_faskes": "Puskesmas",
+          "jarak_meter": "470.4"
+        },
+        {
+          "sekolah_id": 16,
+          "nama_sekolah": "SDN Wates 6",
+          "jenjang": "SD",
+          "kecamatan_sekolah": "Magersari",
+          "faskes_id": 4,
+          "nama_faskes": "Puskesmas Gedongan",
+          "jenis_faskes": "Puskesmas",
+          "jarak_meter": "851.5"
+        },
+        {
+          "sekolah_id": 16,
+          "nama_sekolah": "SDN Wates 6",
+          "jenjang": "SD",
+          "kecamatan_sekolah": "Magersari",
+          "faskes_id": 7,
+          "nama_faskes": "Kamar Medika",
+          "jenis_faskes": "Rumah Sakit",
+          "jarak_meter": "858.4"
+        },
+        {
+          "sekolah_id": 17,
+          "nama_sekolah": "SMA Negeri 2 Kota Mojokerto",
+          "jenjang": "SMA",
+          "kecamatan_sekolah": "Magersari",
+          "faskes_id": 6,
+          "nama_faskes": "Puskesmas Wates",
+          "jenis_faskes": "Puskesmas",
+          "jarak_meter": "132.4"
+        },
+        {
+          "sekolah_id": 17,
+          "nama_sekolah": "SMA Negeri 2 Kota Mojokerto",
+          "jenjang": "SMA",
+          "kecamatan_sekolah": "Magersari",
+          "faskes_id": 4,
+          "nama_faskes": "Puskesmas Gedongan",
+          "jenis_faskes": "Puskesmas",
+          "jarak_meter": "605.0"
+        },
+        {
+          "sekolah_id": 18,
+          "nama_sekolah": "SMA Negeri 3 Mojokerto",
+          "jenjang": "SMA",
+          "kecamatan_sekolah": "Magersari",
+          "faskes_id": 4,
+          "nama_faskes": "Puskesmas Gedongan",
+          "jenis_faskes": "Puskesmas",
+          "jarak_meter": "564.8"
+        },
+        {
+          "sekolah_id": 18,
+          "nama_sekolah": "SMA Negeri 3 Mojokerto",
+          "jenjang": "SMA",
+          "kecamatan_sekolah": "Magersari",
+          "faskes_id": 1,
+          "nama_faskes": "RSI Hasanah Muhammadiyah",
+          "jenis_faskes": "Rumah Sakit",
+          "jarak_meter": "679.8"
+        },
+        {
+          "sekolah_id": 18,
+          "nama_sekolah": "SMA Negeri 3 Mojokerto",
+          "jenjang": "SMA",
+          "kecamatan_sekolah": "Magersari",
+          "faskes_id": 6,
+          "nama_faskes": "Puskesmas Wates",
+          "jenis_faskes": "Puskesmas",
+          "jarak_meter": "780.9"
+        },
+        {
+          "sekolah_id": 19,
+          "nama_sekolah": "SMA PGRI Kota Mojokerto",
+          "jenjang": "SMA",
+          "kecamatan_sekolah": "Magersari",
+          "faskes_id": 7,
+          "nama_faskes": "Kamar Medika",
+          "jenis_faskes": "Rumah Sakit",
+          "jarak_meter": "575.5"
+        },
+        {
+          "sekolah_id": 19,
+          "nama_sekolah": "SMA PGRI Kota Mojokerto",
+          "jenjang": "SMA",
+          "kecamatan_sekolah": "Magersari",
+          "faskes_id": 4,
+          "nama_faskes": "Puskesmas Gedongan",
+          "jenis_faskes": "Puskesmas",
+          "jarak_meter": "633.4"
+        },
+        {
+          "sekolah_id": 20,
+          "nama_sekolah": "SMK Taman Siswa",
+          "jenjang": "SMK",
+          "kecamatan_sekolah": "Magersari",
+          "faskes_id": 7,
+          "nama_faskes": "Kamar Medika",
+          "jenis_faskes": "Rumah Sakit",
+          "jarak_meter": "757.0"
+        },
+        {
+          "sekolah_id": 20,
+          "nama_sekolah": "SMK Taman Siswa",
+          "jenjang": "SMK",
+          "kecamatan_sekolah": "Magersari",
+          "faskes_id": 6,
+          "nama_faskes": "Puskesmas Wates",
+          "jenis_faskes": "Puskesmas",
+          "jarak_meter": "913.0"
+        },
+        {
+          "sekolah_id": 21,
+          "nama_sekolah": "SMKN 1 MOJOKERTO",
+          "jenjang": "SMK",
+          "kecamatan_sekolah": "Magersari",
+          "faskes_id": 5,
+          "nama_faskes": "Puskesmas Kedundung",
+          "jenis_faskes": "Puskesmas",
+          "jarak_meter": "745.6"
+        },
+        {
+          "sekolah_id": 21,
+          "nama_sekolah": "SMKN 1 MOJOKERTO",
+          "jenjang": "SMK",
+          "kecamatan_sekolah": "Magersari",
+          "faskes_id": 7,
+          "nama_faskes": "Kamar Medika",
+          "jenis_faskes": "Rumah Sakit",
+          "jarak_meter": "779.0"
+        },
+        {
+          "sekolah_id": 22,
+          "nama_sekolah": "SMP Negeri 1 Kota Mojokerto",
+          "jenjang": "SMP",
+          "kecamatan_sekolah": "Magersari",
+          "faskes_id": 1,
+          "nama_faskes": "RSI Hasanah Muhammadiyah",
+          "jenis_faskes": "Rumah Sakit",
+          "jarak_meter": "383.2"
+        },
+        {
+          "sekolah_id": 22,
+          "nama_sekolah": "SMP Negeri 1 Kota Mojokerto",
+          "jenjang": "SMP",
+          "kecamatan_sekolah": "Magersari",
+          "faskes_id": 4,
+          "nama_faskes": "Puskesmas Gedongan",
+          "jenis_faskes": "Puskesmas",
+          "jarak_meter": "751.5"
+        },
+        {
+          "sekolah_id": 23,
+          "nama_sekolah": "SMP Negeri 9",
+          "jenjang": "SMP",
+          "kecamatan_sekolah": "Magersari",
+          "faskes_id": 7,
+          "nama_faskes": "Kamar Medika",
+          "jenis_faskes": "Rumah Sakit",
+          "jarak_meter": "453.1"
+        },
+        {
+          "sekolah_id": 23,
+          "nama_sekolah": "SMP Negeri 9",
+          "jenjang": "SMP",
+          "kecamatan_sekolah": "Magersari",
+          "faskes_id": 4,
+          "nama_faskes": "Puskesmas Gedongan",
+          "jenis_faskes": "Puskesmas",
+          "jarak_meter": "474.5"
+        },
+        {
+          "sekolah_id": 23,
+          "nama_sekolah": "SMP Negeri 9",
+          "jenjang": "SMP",
+          "kecamatan_sekolah": "Magersari",
+          "faskes_id": 6,
+          "nama_faskes": "Puskesmas Wates",
+          "jenis_faskes": "Puskesmas",
+          "jarak_meter": "495.2"
+        },
+        {
+          "sekolah_id": 24,
+          "nama_sekolah": "SD Negeri Pulorejo 1",
+          "jenjang": "SD",
+          "kecamatan_sekolah": "Prajurit Kulon",
+          "faskes_id": 10,
+          "nama_faskes": "Puskesmas Pulorejo",
+          "jenis_faskes": "Puskesmas",
+          "jarak_meter": "96.0"
+        },
+        {
+          "sekolah_id": 25,
+          "nama_sekolah": "SD Negeri Pulorejo 2",
+          "jenjang": "SD",
+          "kecamatan_sekolah": "Prajurit Kulon",
+          "faskes_id": 10,
+          "nama_faskes": "Puskesmas Pulorejo",
+          "jenis_faskes": "Puskesmas",
+          "jarak_meter": "45.0"
+        },
+        {
+          "sekolah_id": 26,
+          "nama_sekolah": "SDN Blooto",
+          "jenjang": "SD",
+          "kecamatan_sekolah": "Prajurit Kulon",
+          "faskes_id": 8,
+          "nama_faskes": "Dokter Gigi Mojokerto - Smilo Dental Care",
+          "jenis_faskes": "Klinik",
+          "jarak_meter": "826.0"
+        },
+        {
+          "sekolah_id": 27,
+          "nama_sekolah": "SMK Negeri 1 Kota Mojokerto",
+          "jenjang": "SMK",
+          "kecamatan_sekolah": "Prajurit Kulon",
+          "faskes_id": 10,
+          "nama_faskes": "Puskesmas Pulorejo",
+          "jenis_faskes": "Puskesmas",
+          "jarak_meter": "370.1"
+        },
+        {
+          "sekolah_id": 28,
+          "nama_sekolah": "SMP Islam Brawijaya",
+          "jenjang": "SMP",
+          "kecamatan_sekolah": "Prajurit Kulon",
+          "faskes_id": 1,
+          "nama_faskes": "RSI Hasanah Muhammadiyah",
+          "jenis_faskes": "Rumah Sakit",
+          "jarak_meter": "757.7"
+        },
+        {
+          "sekolah_id": 28,
+          "nama_sekolah": "SMP Islam Brawijaya",
+          "jenjang": "SMP",
+          "kecamatan_sekolah": "Prajurit Kulon",
+          "faskes_id": 3,
+          "nama_faskes": "Rumah Sakit Rekso Waluyo",
+          "jenis_faskes": "Rumah Sakit",
+          "jarak_meter": "987.5"
+        },
+        {
+          "sekolah_id": 29,
+          "nama_sekolah": "SMP Negeri 6 Kota Mojokerto",
+          "jenjang": "SMP",
+          "kecamatan_sekolah": "Prajurit Kulon",
+          "faskes_id": 10,
+          "nama_faskes": "Puskesmas Pulorejo",
+          "jenis_faskes": "Puskesmas",
+          "jarak_meter": "239.9"
+        }
+      ]
+    },
+    "query_3b_radius_1000m_summary": {
+      "columns": [
+        "nama_kecamatan",
+        "total_sekolah",
+        "sekolah_dalam_radius_1000m",
+        "persentase_terlayani"
+      ],
+      "row_count": 3,
+      "rows": [
+        {
+          "nama_kecamatan": "Magersari",
+          "total_sekolah": 13,
+          "sekolah_dalam_radius_1000m": 13,
+          "persentase_terlayani": "100.0"
+        },
+        {
+          "nama_kecamatan": "Prajurit Kulon",
+          "total_sekolah": 6,
+          "sekolah_dalam_radius_1000m": 6,
+          "persentase_terlayani": "100.0"
+        },
+        {
+          "nama_kecamatan": "Kranggan",
+          "total_sekolah": 10,
+          "sekolah_dalam_radius_1000m": 4,
+          "persentase_terlayani": "40.0"
+        }
+      ]
+    },
+    "query_4_nearest_road_connectivity": {
+      "columns": [
+        "faskes_id",
+        "nama_faskes",
+        "jenis_faskes",
+        "kecamatan",
+        "jalan_terdekat",
+        "kelas_jalan",
+        "jarak_ke_jalan_m"
+      ],
+      "row_count": 10,
+      "rows": [
+        {
+          "faskes_id": 10,
+          "nama_faskes": "Puskesmas Pulorejo",
+          "jenis_faskes": "Puskesmas",
+          "kecamatan": "Prajurit Kulon",
+          "jalan_terdekat": "Jalan Pulorejo 2",
+          "kelas_jalan": "lokal",
+          "jarak_ke_jalan_m": "6.3"
+        },
+        {
+          "faskes_id": 8,
+          "nama_faskes": "Dokter Gigi Mojokerto - Smilo Dental Care",
+          "jenis_faskes": "Klinik",
+          "kecamatan": "Prajurit Kulon",
+          "jalan_terdekat": "Jalan Citra Surodinawan Estate",
+          "kelas_jalan": "lokal",
+          "jarak_ke_jalan_m": "12.9"
+        },
+        {
+          "faskes_id": 6,
+          "nama_faskes": "Puskesmas Wates",
+          "jenis_faskes": "Puskesmas",
+          "kecamatan": "Magersari",
+          "jalan_terdekat": "Jalan Lawu Raya",
+          "kelas_jalan": "lokal",
+          "jarak_ke_jalan_m": "21.0"
+        },
+        {
+          "faskes_id": 9,
+          "nama_faskes": "Puskesmas Bloto",
+          "jenis_faskes": "Puskesmas",
+          "kecamatan": "Prajurit Kulon",
+          "jalan_terdekat": "Jalan Tanpa Nama",
+          "kelas_jalan": "lingkungan",
+          "jarak_ke_jalan_m": "21.6"
+        },
+        {
+          "faskes_id": 1,
+          "nama_faskes": "RSI Hasanah Muhammadiyah",
+          "jenis_faskes": "Rumah Sakit",
+          "kecamatan": "Kranggan",
+          "jalan_terdekat": "Kalimati Gang 4",
+          "kelas_jalan": "lokal",
+          "jarak_ke_jalan_m": "23.6"
+        },
+        {
+          "faskes_id": 5,
+          "nama_faskes": "Puskesmas Kedundung",
+          "jenis_faskes": "Puskesmas",
+          "kecamatan": "Magersari",
+          "jalan_terdekat": "Jalan Tanpa Nama",
+          "kelas_jalan": "lingkungan",
+          "jarak_ke_jalan_m": "26.0"
+        },
+        {
+          "faskes_id": 4,
+          "nama_faskes": "Puskesmas Gedongan",
+          "jenis_faskes": "Puskesmas",
+          "kecamatan": "Magersari",
+          "jalan_terdekat": "Jalan Tanpa Nama",
+          "kelas_jalan": "lingkungan",
+          "jarak_ke_jalan_m": "26.6"
+        },
+        {
+          "faskes_id": 3,
+          "nama_faskes": "Rumah Sakit Rekso Waluyo",
+          "jenis_faskes": "Rumah Sakit",
+          "kecamatan": "Kranggan",
+          "jalan_terdekat": "Sinoman Gang 3",
+          "kelas_jalan": "lokal",
+          "jarak_ke_jalan_m": "39.4"
+        },
+        {
+          "faskes_id": 7,
+          "nama_faskes": "Kamar Medika",
+          "jenis_faskes": "Rumah Sakit",
+          "kecamatan": "Magersari",
+          "jalan_terdekat": "Jalan Empu Nala",
+          "kelas_jalan": "kolektor",
+          "jarak_ke_jalan_m": "44.7"
+        },
+        {
+          "faskes_id": 2,
+          "nama_faskes": "Rumah Sakit Gatoel",
+          "jenis_faskes": "Rumah Sakit",
+          "kecamatan": "Kranggan",
+          "jalan_terdekat": "Jalan Tanpa Nama",
+          "kelas_jalan": "lingkungan",
+          "jarak_ke_jalan_m": "46.7"
+        }
+      ]
+    }
+  }
+}

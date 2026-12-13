@@ -1,0 +1,87 @@
+{
+  "wms_capabilities": {
+    "url": "http://localhost:8080/geoserver/mojokerto_iig/wms?service=WMS&version=1.3.0&request=GetCapabilities",
+    "status": 200,
+    "bytes": 237848
+  },
+  "wms_getmap": {
+    "url": "http://localhost:8080/geoserver/mojokerto_iig/wms?service=WMS&version=1.1.1&request=GetMap&layers=mojokerto_iig:batas_kecamatan,mojokerto_iig:jaringan_jalan,mojokerto_iig:sekolah,mojokerto_iig:faskes&bbox=112.400,-7.500,112.478,-7.445&width=1200&height=850&srs=EPSG:4326&format=image/png",
+    "status": 200,
+    "bytes": 327696,
+    "saved": "D:\\FILE KULIAH\\SMT 5\\Infrastruktur Informasi Geospasial\\geoserver\\wms_preview_mojokerto.png"
+  },
+  "wmts_capabilities": {
+    "url": "http://localhost:8080/geoserver/gwc/service/wmts?service=WMTS&version=1.0.0&request=GetCapabilities",
+    "status": 200,
+    "bytes": 585819
+  },
+  "wfs_capabilities": {
+    "url": "http://localhost:8080/geoserver/mojokerto_iig/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "status": 200,
+    "bytes": 96797
+  },
+  "wfs_getfeature": {
+    "batas_kecamatan": {
+      "url": "http://localhost:8080/geoserver/mojokerto_iig/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=mojokerto_iig:batas_kecamatan&outputFormat=application/json",
+      "feature_count": 3,
+      "sample_attributes": [
+        "id",
+        "kode_kecamatan",
+        "nama_kecamatan",
+        "kota",
+        "provinsi",
+        "luas_km2",
+        "sumber"
+      ]
+    },
+    "faskes": {
+      "url": "http://localhost:8080/geoserver/mojokerto_iig/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=mojokerto_iig:faskes&outputFormat=application/json",
+      "feature_count": 10,
+      "sample_attributes": [
+        "id",
+        "osm_id",
+        "nama",
+        "jenis_faskes",
+        "operator",
+        "alamat",
+        "kecamatan_id",
+        "kecamatan",
+        "asal_geometri",
+        "sumber"
+      ]
+    },
+    "sekolah": {
+      "url": "http://localhost:8080/geoserver/mojokerto_iig/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=mojokerto_iig:sekolah&outputFormat=application/json",
+      "feature_count": 29,
+      "sample_attributes": [
+        "id",
+        "osm_id",
+        "nama",
+        "jenjang",
+        "status_sekolah",
+        "alamat",
+        "kecamatan_id",
+        "kecamatan",
+        "asal_geometri",
+        "sumber"
+      ]
+    },
+    "jaringan_jalan": {
+      "url": "http://localhost:8080/geoserver/mojokerto_iig/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=mojokerto_iig:jaringan_jalan&outputFormat=application/json",
+      "feature_count": 2302,
+      "sample_attributes": [
+        "id",
+        "osm_id",
+        "nama_jalan",
+        "kelas_jalan",
+        "tipe_highway",
+        "permukaan",
+        "satu_arah",
+        "panjang_m",
+        "kecamatan_id",
+        "kecamatan",
+        "sumber"
+      ]
+    }
+  }
+}

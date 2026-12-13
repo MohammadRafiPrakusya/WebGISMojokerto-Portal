@@ -1,0 +1,25 @@
+# Environment variables (secret credentials)
+.env
+
+# Python virtual environment & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.codegraph/
+
+# Temporary / scratch files
+*.tmp
+*.log
+home
+
+# Laporan & dokumentasi lokal (tidak diupload ke GitHub)
+docs/

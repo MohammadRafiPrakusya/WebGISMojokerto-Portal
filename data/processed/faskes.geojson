@@ -1,0 +1,17 @@
+{
+"type": "FeatureCollection",
+"name": "faskes",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "osm_id": 628068136, "nama": "RSI Hasanah Muhammadiyah", "jenis_faskes": "Rumah Sakit", "operator": "-", "alamat": "-", "kecamatan": "Kranggan", "asal_geometri": "centroid_way", "sumber": "OpenStreetMap (Overpass API)" }, "geometry": { "type": "Point", "coordinates": [ 112.4367845, -7.4684878 ] } },
+{ "type": "Feature", "properties": { "osm_id": 1581818538, "nama": "Rumah Sakit Gatoel", "jenis_faskes": "Rumah Sakit", "operator": "-", "alamat": "-", "kecamatan": "Kranggan", "asal_geometri": "centroid_way", "sumber": "OpenStreetMap (Overpass API)" }, "geometry": { "type": "Point", "coordinates": [ 112.4351867, -7.4804467 ] } },
+{ "type": "Feature", "properties": { "osm_id": 2875732333, "nama": "Rumah Sakit Rekso Waluyo", "jenis_faskes": "Rumah Sakit", "operator": "-", "alamat": "-", "kecamatan": "Kranggan", "asal_geometri": "node", "sumber": "OpenStreetMap (Overpass API)" }, "geometry": { "type": "Point", "coordinates": [ 112.4315612, -7.4777551 ] } },
+{ "type": "Feature", "properties": { "osm_id": 13951196525, "nama": "Puskesmas Gedongan", "jenis_faskes": "Puskesmas", "operator": "-", "alamat": "Jalan Sawo", "kecamatan": "Magersari", "asal_geometri": "node", "sumber": "OpenStreetMap (Overpass API)" }, "geometry": { "type": "Point", "coordinates": [ 112.4436725, -7.463224 ] } },
+{ "type": "Feature", "properties": { "osm_id": 9753358355, "nama": "Puskesmas Kedundung", "jenis_faskes": "Puskesmas", "operator": "-", "alamat": "-", "kecamatan": "Magersari", "asal_geometri": "node", "sumber": "OpenStreetMap (Overpass API)" }, "geometry": { "type": "Point", "coordinates": [ 112.4604288, -7.4638846 ] } },
+{ "type": "Feature", "properties": { "osm_id": 13951196529, "nama": "Puskesmas Wates", "jenis_faskes": "Puskesmas", "operator": "-", "alamat": "Jalan Lawu Raya", "kecamatan": "Magersari", "asal_geometri": "node", "sumber": "OpenStreetMap (Overpass API)" }, "geometry": { "type": "Point", "coordinates": [ 112.4447034, -7.4590538 ] } },
+{ "type": "Feature", "properties": { "osm_id": 2371575519, "nama": "Kamar Medika", "jenis_faskes": "Rumah Sakit", "operator": "-", "alamat": "-", "kecamatan": "Magersari", "asal_geometri": "node", "sumber": "OpenStreetMap (Overpass API)" }, "geometry": { "type": "Point", "coordinates": [ 112.451225, -7.4645794 ] } },
+{ "type": "Feature", "properties": { "osm_id": 1058738838, "nama": "Dokter Gigi Mojokerto - Smilo Dental Care", "jenis_faskes": "Klinik", "operator": "Smilo Dental Care", "alamat": "Jalan Citra Surodinawan Estate, 96", "kecamatan": "Prajurit Kulon", "asal_geometri": "centroid_way", "sumber": "OpenStreetMap (Overpass API)" }, "geometry": { "type": "Point", "coordinates": [ 112.4154634, -7.4884786 ] } },
+{ "type": "Feature", "properties": { "osm_id": 14394902890, "nama": "Puskesmas Bloto", "jenis_faskes": "Puskesmas", "operator": "-", "alamat": "-", "kecamatan": "Prajurit Kulon", "asal_geometri": "node", "sumber": "OpenStreetMap (Overpass API)" }, "geometry": { "type": "Point", "coordinates": [ 112.4231887, -7.4801797 ] } },
+{ "type": "Feature", "properties": { "osm_id": 13946703909, "nama": "Puskesmas Pulorejo", "jenis_faskes": "Puskesmas", "operator": "Ministry of Health", "alamat": "-", "kecamatan": "Prajurit Kulon", "asal_geometri": "node", "sumber": "OpenStreetMap (Overpass API)" }, "geometry": { "type": "Point", "coordinates": [ 112.4241977, -7.4616749 ] } }
+]
+}
