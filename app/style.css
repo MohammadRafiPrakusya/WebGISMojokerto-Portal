@@ -180,7 +180,7 @@ h1, h2, h3, h4,
         fill: #FFFFFF !important;
     }
 
-    /* Tombol buka sidebar di pojok kiri atas mobile: buat kontras tinggi di semua halaman */
+    /* Tombol buka sidebar di pojok kiri atas mobile: bersih tanpa kotak/outline */
     button[data-testid="stExpandSidebarButton"],
     button[data-testid="collapsedControl"],
     div[data-testid="stSidebarCollapsedControl"] button,
@@ -195,19 +195,29 @@ h1, h2, h3, h4,
     button[data-testid="stExpandSidebarButton"],
     button[data-testid="collapsedControl"],
     div[data-testid="stSidebarCollapsedControl"] button {
-        background: #00288E !important;
-        border: 1.5px solid rgba(255, 255, 255, 0.78) !important;
-        border-radius: 10px !important;
-        min-width: 38px !important;
-        min-height: 36px !important;
-        padding: 0.3rem 0.5rem !important;
-        box-shadow: 0 2px 10px rgba(0, 18, 64, 0.35) !important;
-        color: #FFFFFF !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        color: #00288E !important;
     }
 
     button[data-testid="stExpandSidebarButton"] *,
     button[data-testid="collapsedControl"] *,
     div[data-testid="stSidebarCollapsedControl"] button * {
+        color: #00288E !important;
+        fill: #00288E !important;
+        opacity: 1 !important;
+    }
+
+    .stApp:has(.home-hero-fullscreen) button[data-testid="stExpandSidebarButton"],
+    .stApp:has(.home-hero-fullscreen) button[data-testid="collapsedControl"],
+    .stApp:has(.home-hero-fullscreen) div[data-testid="stSidebarCollapsedControl"] button,
+    .stApp:has(.home-hero-fullscreen) button[data-testid="stExpandSidebarButton"] *,
+    .stApp:has(.home-hero-fullscreen) button[data-testid="collapsedControl"] *,
+    .stApp:has(.home-hero-fullscreen) div[data-testid="stSidebarCollapsedControl"] button * {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
         color: #FFFFFF !important;
         fill: #FFFFFF !important;
         opacity: 1 !important;
