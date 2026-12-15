@@ -665,6 +665,91 @@ def build_interactive_map(
             ).add_to(fg_fk)
         fg_fk.add_to(fmap)
 
+    flyto_listener = folium.Element(
+        """
+        <script>
+        (function() {
+            if (window.__mojokertoMsgFlyToReady) return;
+            window.__mojokertoMsgFlyToReady = true;
+
+            function getMapInstance() {
+                if (window.map_div && typeof window.map_div.flyTo === 'function') {
+                    return window.map_div;
+                }
+                const keys = Object.keys(window);
+                for (let i = 0; i < keys.length; i++) {
+                    const k = keys[i];
+                    if (k.indexOf('map_') === 0 && window[k] && typeof window[k].flyTo === 'function') {
+                        return window[k];
+                    }
+                }
+                return null;
+            }
+
+            window.addEventListener('message', function(ev) {
+                if (!ev.data || ev.data.type !== 'MOJOKERTO_FLYTO') return;
+                const lat = parseFloat(ev.data.lat);
+                const lon = parseFloat(ev.data.lon);
+                const offsetLon = parseFloat(ev.data.offsetLon) || 0;
+                const name = ev.data.name ? String(ev.data.name) : '';
+                if (Number.isNaN(lat) || Number.isNaN(lon)) return;
+
+                const m = getMapInstance();
+                if (!m) return;
+
+                m.flyTo([lat, lon + offsetLon], 17, { animate: true, duration: 0.7 });
+
+                if (m.__tempPing && m.hasLayer(m.__tempPing)) {
+                    m.removeLayer(m.__tempPing);
+                }
+                if (window.L && typeof window.L.circleMarker === 'function') {
+                    m.__tempPing = window.L.circleMarker([lat, lon], {
+                        radius: 20,
+                        color: '#00288E',
+                        weight: 3,
+                        fillColor: '#00288E',
+                        fillOpacity: 0.22,
+                        interactive: false
+                    }).addTo(m);
+                }
+
+                clearTimeout(m.__tempPingTimer);
+                m.__tempPingTimer = setTimeout(function() {
+                    if (m.__tempPing && m.hasLayer(m.__tempPing)) {
+                        m.removeLayer(m.__tempPing);
+                    }
+                }, 4000);
+
+                setTimeout(function() {
+                    let opened = false;
+                    m.eachLayer(function(layer) {
+                        if (opened) return;
+                        if (layer.getLatLng && layer.getPopup && layer.getPopup()) {
+                            const ll = layer.getLatLng();
+                            if (Math.abs(ll.lat - lat) < 0.00015 && Math.abs(ll.lng - lon) < 0.00015) {
+                                layer.openPopup();
+                                opened = true;
+                            }
+                        }
+                    });
+                    if (!opened && m.__tempPing && name) {
+                        const safeName = name.replace(/[&<>"']/g, function(ch) {
+                            return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
+                        });
+                        m.__tempPing.bindTooltip(safeName, {
+                            permanent: true,
+                            direction: 'top',
+                            offset: [0, -14]
+                        }).openTooltip();
+                    }
+                }, 720);
+            });
+        })();
+        </script>
+        """
+    )
+    fmap.get_root().html.add_child(flyto_listener)
+
     return fmap
 
 
@@ -814,7 +899,7 @@ def render_facility_cards(
             addr = safe_str(r["alamat"]) if str(r["alamat"]).strip() not in ("", "-") else f"Koordinat {r['latitude']}, {r['longitude']}"
             items_html.append(
                 f"""
-                <div class="facility-card" role="button" tabindex="0" data-lat="{float(r['latitude']):.6f}" data-lon="{float(r['longitude']):.6f}" data-name="{safe_str(r['nama'])}">
+                <button type="button" class="facility-card" data-lat="{float(r['latitude']):.6f}" data-lon="{float(r['longitude']):.6f}" data-name="{safe_str(r['nama'])}">
                     <div class="facility-card-top">
                         <div>
                             <div class="facility-name">{safe_str(r['nama'])}</div>
@@ -827,7 +912,7 @@ def render_facility_cards(
                         <span class="material-symbols-outlined" style="font-size:14px;">my_location</span>
                         <span>Klik untuk lihat lokasi di peta</span>
                     </div>
-                </div>
+                </button>
                 """
             )
 
@@ -843,7 +928,7 @@ def render_facility_cards(
             )
             items_html.append(
                 f"""
-                <div class="facility-card" role="button" tabindex="0" data-lat="{float(r['latitude']):.6f}" data-lon="{float(r['longitude']):.6f}" data-name="{safe_str(r['nama'])}">
+                <button type="button" class="facility-card" data-lat="{float(r['latitude']):.6f}" data-lon="{float(r['longitude']):.6f}" data-name="{safe_str(r['nama'])}">
                     <div class="facility-card-top">
                         <div>
                             <div class="facility-name">{safe_str(r['nama'])}</div>
@@ -856,7 +941,7 @@ def render_facility_cards(
                         <span class="material-symbols-outlined" style="font-size:14px;">my_location</span>
                         <span>Klik untuk lihat lokasi di peta</span>
                     </div>
-                </div>
+                </button>
                 """
             )
 
@@ -916,16 +1001,21 @@ def mount_instant_flyto_bridge() -> None:
                 pwin.addEventListener('mouseup', unlockMapIframes, true);
                 pwin.addEventListener('pointerup', unlockMapIframes, true);
                 pwin.addEventListener('pointercancel', unlockMapIframes, true);
+                pwin.addEventListener('touchend', unlockMapIframes, true);
+                pwin.addEventListener('touchcancel', unlockMapIframes, true);
                 pwin.addEventListener('blur', function(ev) {
                     if (ev.target === pwin) unlockMapIframes();
                 }, false);
                 doc.addEventListener('mouseup', unlockMapIframes, true);
                 doc.addEventListener('pointerup', unlockMapIframes, true);
+                doc.addEventListener('touchend', unlockMapIframes, true);
+                doc.addEventListener('touchcancel', unlockMapIframes, true);
                 doc.addEventListener('mousemove', function(ev) {
                     if (mapIframeLocked && ev.buttons === 0) {
                         unlockMapIframes();
                     }
                 }, true);
+                doc.__mojokertoUnlockMapIframes = unlockMapIframes;
             }
 
             // Hilangkan kotak hitam 
@@ -983,43 +1073,27 @@ def mount_instant_flyto_bridge() -> None:
                 });
             }
 
-            if (doc.__mojokertoFlyToBound) return;
-            doc.__mojokertoFlyToBound = true;
+            if (doc.__mojokertoFlyToBoundV2) return;
+            doc.__mojokertoFlyToBoundV2 = true;
 
-            function findLeafletMap() {
-                const ifr = doc.querySelector('.st-key-map_canvas_layer iframe');
-                if (!ifr || !ifr.contentWindow) return null;
-                const win = ifr.contentWindow;
+            function findLeafletInWindow(win) {
+                if (!win) return null;
                 if (win.map_div && typeof win.map_div.flyTo === 'function') {
                     return { map: win.map_div, L: win.L };
                 }
-                for (const k of Object.keys(win)) {
-                    if (k.startsWith('map_') && win[k] && typeof win[k].flyTo === 'function') {
+                const keys = Object.keys(win);
+                for (let i = 0; i < keys.length; i++) {
+                    const k = keys[i];
+                    if (k.indexOf('map_') === 0 && win[k] && typeof win[k].flyTo === 'function') {
                         return { map: win[k], L: win.L };
                     }
                 }
                 return null;
             }
 
-            function focusOnCard(card) {
-                const lat = parseFloat(card.getAttribute('data-lat'));
-                const lon = parseFloat(card.getAttribute('data-lon'));
-                if (Number.isNaN(lat) || Number.isNaN(lon)) return;
-
-                doc.querySelectorAll('.facility-card.facility-card-active')
-                   .forEach(el => el.classList.remove('facility-card-active'));
-                card.classList.add('facility-card-active');
-
-                const found = findLeafletMap();
-                if (!found) return;
-                const m = found.map;
-                const L = found.L;
-
-                //
-                const offsetLon = window.parent.innerWidth > 900 ? 0.0018 : 0;
+            function directFallbackFlyTo(m, L, lat, lon, offsetLon, name) {
                 m.flyTo([lat, lon + offsetLon], 17, { animate: true, duration: 0.7 });
 
-                // Beri ping lingkaran sorot sementara & buka popup marker
                 if (m.__tempPing && m.hasLayer(m.__tempPing)) {
                     m.removeLayer(m.__tempPing);
                 }
@@ -1029,18 +1103,17 @@ def mount_instant_flyto_bridge() -> None:
                         color: '#00288E',
                         weight: 3,
                         fillColor: '#00288E',
-                        fillOpacity: 0.20,
+                        fillOpacity: 0.22,
                         interactive: false
                     }).addTo(m);
-                    clearTimeout(m.__tempPingTimer);
-                    m.__tempPingTimer = setTimeout(function() {
-                        if (m.__tempPing && m.hasLayer(m.__tempPing)) {
-                            m.removeLayer(m.__tempPing);
-                        }
-                    }, 3200);
                 }
+                clearTimeout(m.__tempPingTimer);
+                m.__tempPingTimer = setTimeout(function() {
+                    if (m.__tempPing && m.hasLayer(m.__tempPing)) {
+                        m.removeLayer(m.__tempPing);
+                    }
+                }, 4000);
 
-                // Buka popup marker yang cocok setelah animasi
                 setTimeout(function() {
                     let opened = false;
                     m.eachLayer(function(layer) {
@@ -1053,11 +1126,75 @@ def mount_instant_flyto_bridge() -> None:
                             }
                         }
                     });
+                    if (!opened && m.__tempPing && name) {
+                        const safeName = name.replace(/[&<>"']/g, function(ch) {
+                            return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
+                        });
+                        m.__tempPing.bindTooltip(safeName, {
+                            permanent: true,
+                            direction: 'top',
+                            offset: [0, -14]
+                        }).openTooltip();
+                    }
                 }, 720);
             }
 
+            function focusOnCard(card) {
+                const lat = parseFloat(card.getAttribute('data-lat'));
+                const lon = parseFloat(card.getAttribute('data-lon'));
+                const name = card.getAttribute('data-name') || '';
+                if (Number.isNaN(lat) || Number.isNaN(lon)) return;
+
+                if (typeof doc.__mojokertoUnlockMapIframes === 'function') {
+                    doc.__mojokertoUnlockMapIframes();
+                }
+
+                doc.querySelectorAll('.facility-card.facility-card-active')
+                   .forEach(function(el) { el.classList.remove('facility-card-active'); });
+                card.classList.add('facility-card-active');
+
+                const offsetLon = pwin.innerWidth > 900 ? 0.0018 : 0;
+
+                if (pwin.innerWidth <= 900) {
+                    const mapWrap = doc.querySelector('.st-key-map_canvas_layer') || doc.getElementById('peta-utama');
+                    if (mapWrap && typeof mapWrap.scrollIntoView === 'function') {
+                        mapWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+
+                doc.querySelectorAll('.st-key-map_canvas_layer iframe').forEach(function(ifr) {
+                    if (ifr.getAttribute('height') === '0') return;
+                    const win = ifr.contentWindow;
+                    if (!win) return;
+
+                    let msgReady = false;
+                    try {
+                        msgReady = Boolean(win.__mojokertoMsgFlyToReady);
+                    } catch (e) {}
+
+                    try {
+                        win.postMessage(
+                            { type: 'MOJOKERTO_FLYTO', lat: lat, lon: lon, offsetLon: offsetLon, name: name },
+                            '*'
+                        );
+                    } catch (e) {}
+
+                    if (!msgReady) {
+                        try {
+                            const found = findLeafletInWindow(win);
+                            if (found) {
+                                directFallbackFlyTo(found.map, found.L, lat, lon, offsetLon, name);
+                            }
+                        } catch (e) {}
+                    }
+                });
+            }
+
             doc.addEventListener('click', function(ev) {
-                const card = ev.target.closest('.facility-card[data-lat][data-lon]');
+                const raw = ev.target && ev.target.nodeType === 3 ? ev.target.parentElement : ev.target;
+                const card = raw && typeof raw.closest === 'function'
+                    ? raw.closest('.facility-card[data-lat][data-lon]')
+                    : null;
                 if (!card) return;
                 ev.preventDefault();
                 focusOnCard(card);
@@ -1065,7 +1202,10 @@ def mount_instant_flyto_bridge() -> None:
 
             doc.addEventListener('keydown', function(ev) {
                 if (ev.key !== 'Enter' && ev.key !== ' ') return;
-                const card = ev.target.closest('.facility-card[data-lat][data-lon]');
+                const raw = ev.target && ev.target.nodeType === 3 ? ev.target.parentElement : ev.target;
+                const card = raw && typeof raw.closest === 'function'
+                    ? raw.closest('.facility-card[data-lat][data-lon]')
+                    : null;
                 if (!card) return;
                 ev.preventDefault();
                 focusOnCard(card);
@@ -1102,7 +1242,7 @@ def main() -> None:
         st.stop()
 
     # =========================================================================
-    # HALAMAN 0: BERANDA / HOME (SATU HALAMAN PENUH 100VH)
+    # HALAMAN 0: BERANDA / HOME
     # =========================================================================
     if current_page == "home":
         try:
@@ -1129,13 +1269,13 @@ def main() -> None:
         return
 
     # =========================================================================
-    # HALAMAN 1: PETA INTERAKTIF (?page=peta) — PETA FULL-WIDTH + FLOATING PANEL
+    # HALAMAN 1: PETA INTERAKTIF 
     # =========================================================================
     if current_page == "peta":
         render_subpage_navbar("peta")
         opts = get_filter_options(engine)
 
-        # Inisialisasi kotak pencarian dari parameter ?q=... (jika datang dari Searchbar Beranda)
+        # Inisialisasi kotak pencarian dari parameter
         url_q = str(st.query_params.get("q", ""))
         url_layer = str(st.query_params.get("layer", "")).strip().lower()
         search_from_home = False
@@ -1145,7 +1285,7 @@ def main() -> None:
             if url_q and not url_layer:
                 search_from_home = True
 
-        # Default awal Peta Interaktif: semua layer OFF (False) & radius 0 m
+        # Default awal Peta Interaktif:
         for cb_key in ("cb_batas", "cb_sekolah", "cb_faskes", "cb_jalan"):
             if cb_key not in st.session_state:
                 st.session_state[cb_key] = False
@@ -1392,6 +1532,8 @@ def main() -> None:
                 returned_objects=[],
                 key="mojokerto_webgis_map",
             )
+
+        with st.container(key="js_flyto_bridge"):
             mount_instant_flyto_bridge()
 
         # 5. Isi Legenda Vertikal Dinamis di Tab 1 (Hanya tampil untuk layer yang sedang dinyalakan)

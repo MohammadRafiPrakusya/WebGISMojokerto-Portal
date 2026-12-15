@@ -1028,10 +1028,12 @@ h1.hero-headline {
     width: 100% !important;
     position: relative !important;
     z-index: 1 !important;
+    overflow: hidden !important;
     gap: 0 !important;
 }
 
-.st-key-map_canvas_layer iframe {
+.st-key-map_canvas_layer iframe[data-testid="stCustomComponentV1"],
+.st-key-map_canvas_layer iframe[title*="folium"] {
     display: block !important;
     width: 100% !important;
     height: 670px !important;
@@ -1067,12 +1069,14 @@ h1.hero-headline {
 
 /* Mobile: Panel Kontrol menumpuk rapi di bawah peta */
 @media (max-width: 900px) {
-    .st-key-map_canvas_layer iframe {
+    .st-key-map_canvas_layer iframe[data-testid="stCustomComponentV1"],
+    .st-key-map_canvas_layer iframe[title*="folium"] {
         height: 430px !important;
     }
 
     .st-key-map_floating_panel {
-        position: static !important;
+        position: relative !important;
+        z-index: 20 !important;
         width: 100% !important;
         max-height: none !important;
         background: #FFFFFF !important;
@@ -1401,15 +1405,38 @@ h1.hero-headline {
     margin-bottom: 0.65rem;
 }
 
-/* Sembunyikan iframe bridge JS 0-px agar tidak memakan ruang layout */
-div[data-testid="stElementContainer"]:has(iframe[height="0"]) {
-    display: none !important;
+/* Sembunyikan iframe bridge JS 0-px tanpa display:none agar script selalu aktif di browser mobile */
+.st-key-js_flyto_bridge,
+div[data-testid="stElementContainer"]:has(iframe[height="0"]),
+div[data-testid="stElementContainer"]:has(iframe[data-testid="stIFrame"]) {
+    position: absolute !important;
+    width: 0 !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
     margin: 0 !important;
     padding: 0 !important;
 }
 
+.st-key-js_flyto_bridge iframe,
+iframe[data-testid="stIFrame"] {
+    width: 0 !important;
+    height: 0 !important;
+    pointer-events: none !important;
+}
+
 .facility-card {
     display: block;
+    width: 100%;
+    text-align: left;
+    font: inherit;
+    appearance: none;
+    -webkit-appearance: none;
+    -webkit-tap-highlight-color: rgba(0, 40, 142, 0.14);
+    touch-action: manipulation;
     background: var(--color-surface-low);
     border: 1.25px solid var(--color-outline-variant);
     border-radius: 10px;
