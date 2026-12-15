@@ -1,0 +1,11 @@
+{
+  "client_name": "OpenLayers Web Client (Browser Chromium + GeoServer OGC)",
+  "wms_url": "http://localhost:8080/geoserver/mojokerto_iig/wms?service=WMS&version=1.1.0&request=GetMap&layers=mojokerto_iig:batas_kecamatan,mojokerto_iig:jaringan_jalan,mojokerto_iig:sekolah,mojokerto_iig:faskes&bbox=112.400,-7.500,112.478,-7.445&width=1160&height=660&srs=EPSG:4326&format=application/openlayers",
+  "wms_status": "PASS (4 layers rendered + GetFeatureInfo)",
+  "wfs_browser_fetch": {
+    "faskes": 10,
+    "sekolah": 29
+  },
+  "getfeatureinfo_sample": "",
+  "screenshot": "d:\\FILE KULIAH\\SMT 5\\Infrastruktur Informasi Geospasial\\docs\\screenshots\\07_ogc_client2_web_wms_wfs.png"
+}

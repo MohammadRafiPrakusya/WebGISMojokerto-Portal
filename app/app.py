@@ -25,7 +25,6 @@ import streamlit as st
 import streamlit.components.v1 as components
 from streamlit_folium import st_folium
 
-# Pastikan folder app/ selalu ada di sys.path agar modul db dapat diimpor dari root maupun app/
 APP_DIR = Path(__file__).resolve().parent
 if str(APP_DIR) not in sys.path:
     sys.path.insert(0, str(APP_DIR))
@@ -47,7 +46,7 @@ from db import (
 )
 
 # -----------------------------------------------------------------------------
-# Konfigurasi Halaman & Pemanggilan Stylesheet Eksternal (app/style.css)
+# Konfigurasi Halaman 
 # -----------------------------------------------------------------------------
 st.set_page_config(
     page_title="Geoportal Fasilitas Umum Kota Mojokerto",
@@ -59,7 +58,7 @@ st.set_page_config(
 
 @st.cache_data
 def get_image_data_uri(img_path_str: str, mime: str = "image/jpeg") -> str:
-    """Encode aset gambar lokal menjadi data URI agar selalu tampil offline/lokal."""
+    """Encode aset gambar lokal jadi data URI agar selalu tampil offline/lokal."""
     p = Path(img_path_str)
     if not p.exists():
         return ""
@@ -68,13 +67,13 @@ def get_image_data_uri(img_path_str: str, mime: str = "image/jpeg") -> str:
 
 
 def render_html(markup: str) -> None:
-    """Render HTML bersih tanpa indentasi/baris kosong agar CommonMark tidak mengubahnya menjadi blok kode."""
+    """Render HTML bersih tanpa indentasi/baris kosong agar CommonMark tidak mengubah jadi blok kode."""
     cleaned = "\n".join(line.lstrip() for line in markup.splitlines() if line.strip())
     st.markdown(cleaned, unsafe_allow_html=True)
 
 
 def load_css(css_path: Path, bg_image_path: Path) -> None:
-    """Muat Google Fonts, Material Symbols, dan stylesheet CSS eksternal (app/style.css)."""
+    """Load Google Fonts, Material Symbols, dan stylesheet CSS (app/style.css)."""
     raw_uri = get_image_data_uri(str(bg_image_path), mime="image/jpeg")
     bg_uri = f"url('{raw_uri}')" if raw_uri else "none"
     css_text = css_path.read_text(encoding="utf-8") if css_path.exists() else ""
@@ -93,7 +92,7 @@ def load_css(css_path: Path, bg_image_path: Path) -> None:
 
 load_css(APP_DIR / "style.css", APP_DIR / "assets" / "bg_mojokerto.jpg")
 
-# Skema Warna Simbolisasi Peta (Selaras Palet Material 3 Civic Kota Mojokerto)
+# Warna Simbolisasi Peta 
 SEKOLAH_COLORS = {
     "SD": "#DC2626",
     "SMP": "#00288E",
@@ -134,7 +133,7 @@ def get_current_page() -> str:
 
 
 def get_brand_logo_html() -> str:
-    """Kembalikan HTML logo resmi Kota Mojokerto (app/assets/logo_mojokerto.png)."""
+    """Kembalikan HTML logo Kota Mojokerto"""
     logo_uri = get_image_data_uri(str(APP_DIR / "assets" / "logo_mojokerto.png"), mime="image/png")
     if logo_uri:
         return f'<img src="{logo_uri}" alt="Logo Kota Mojokerto" class="civic-logo-img" />'
@@ -142,7 +141,7 @@ def get_brand_logo_html() -> str:
 
 
 def build_top_nav_links(active_page: str) -> str:
-    """Bangun 3 opsi navigasi atas: Beranda, Peta Interaktif, dan Analisis Spasial."""
+    """Beranda, Peta Interaktif, dan Analisis Spasial."""
     items = [
         ("home", "Beranda"),
         ("peta", "Peta Interaktif"),
@@ -156,7 +155,7 @@ def build_top_nav_links(active_page: str) -> str:
 
 
 def build_unified_header_html(active_page: str, transparent: bool = False) -> str:
-    """Bangun HTML header terpadu identik di semua halaman (transparan di Beranda, ber-background di halaman lain)."""
+    """Bangun HTML header"""
     nav_html = build_top_nav_links(active_page)
     logo_html = get_brand_logo_html()
     variant_cls = "header-transparent" if transparent else "header-filled"
@@ -181,12 +180,12 @@ def build_unified_header_html(active_page: str, transparent: bool = False) -> st
 
 
 def render_subpage_navbar(active_page: str) -> None:
-    """Render header terpadu ber-background di halaman Peta Interaktif dan Analisis Spasial."""
+    """Render header di halaman Peta Interaktif dan Analisis Spasial."""
     render_html(build_unified_header_html(active_page, transparent=False))
 
 
 def render_mobile_sidebar(active_page: str) -> None:
-    """Render drawer navigasi di st.sidebar khusus untuk tampilan mobile (disembunyikan via CSS pada desktop)."""
+    """Render drawer navigasi di st.sidebar khusus untuk tampilan mobile"""
     logo_html = get_brand_logo_html()
     nav_items = [
         ("home", "Beranda", "home"),
@@ -231,7 +230,7 @@ def render_home_fullscreen(
     n_faskes: int,
     n_sekolah: int,
 ) -> None:
-    """Render Halaman Utama (Beranda) satu layar penuh dengan header transparan & panel kaca buram 50%."""
+    """Render Beranda"""
     header_html = build_unified_header_html("home", transparent=True)
 
     render_html(
@@ -376,7 +375,7 @@ def apply_search_filter(
     buffer_gdf: gpd.GeoDataFrame,
     query_text: str,
 ) -> tuple[gpd.GeoDataFrame, gpd.GeoDataFrame, gpd.GeoDataFrame]:
-    """Saring hasil query PostGIS berdasarkan kata kunci pencarian cepat pengguna."""
+    """Filter hasil query PostGIS berdasarkan kata kunci"""
     q = (query_text or "").strip().lower()
     if not q:
         return sekolah_gdf, faskes_gdf, buffer_gdf
@@ -427,10 +426,9 @@ def build_interactive_map(
     basemap: str,
     radius_m: int,
 ) -> folium.Map:
-    """Bangun peta interaktif Folium full-width (pusat digeser sedikit ke timur agar proporsional di sisi kiri panel kontrol)."""
+    """Peta Interaktif"""
     if not batas_gdf.empty:
         minx, miny, maxx, maxy = batas_gdf.total_bounds
-        # Geser titik pusat bujur sedikit ke timur agar wilayah Mojokerto tampil di area kiri-tengah yang lega
         lon_offset = (maxx - minx) * 0.20
         center = [(miny + maxy) / 2.0, ((minx + maxx) / 2.0) + lon_offset]
         zoom = 13 if len(batas_gdf) > 1 else 14
@@ -674,7 +672,7 @@ def build_combined_export_gdf(
     sekolah_gdf: gpd.GeoDataFrame,
     faskes_gdf: gpd.GeoDataFrame,
 ) -> gpd.GeoDataFrame:
-    """Gabungkan sekolah & faskes terfilter menjadi satu GeoDataFrame siap ekspor."""
+    """Gabungkan sekolah & faskes terfilter jadi satu GeoDataFrame"""
     parts = []
     if not sekolah_gdf.empty:
         s = sekolah_gdf[
@@ -713,7 +711,7 @@ def render_vertical_legend(
     kelas_jalan_sel: list[str],
     show_batas: bool,
 ) -> None:
-    """Render legenda vertikal dinamis: hanya menampilkan item untuk layer yang sedang dinyalakan."""
+    """Render legenda hanya menampilkan item untuk layer yang sedang nyala."""
     blocks = []
 
     if show_faskes:
@@ -789,7 +787,6 @@ def render_vertical_legend(
             '</div>'
         )
 
-    # Apabila tidak ada layer yang dinyalakan, tidak menampilkan legenda sama sekali
     if not blocks:
         return
 
@@ -801,7 +798,7 @@ def render_facility_cards(
     sekolah_gdf: gpd.GeoDataFrame,
     radius_m: int,
 ) -> None:
-    """Render daftar kartu fasilitas interaktif (klik kartu -> flyTo zoom sementara langsung di Leaflet tanpa reload)."""
+    """Render daftar fasilitas interaktif"""
     items_html = []
 
     if not faskes_gdf.empty:
@@ -879,7 +876,7 @@ def render_facility_cards(
 
 
 def mount_instant_flyto_bridge() -> None:
-    """Pasang listener JS ringan agar klik kartu fasilitas langsung flyTo() di Leaflet tanpa reload halaman."""
+    """Install listener JS ringan agar klik fasilitas langsung flyTo() tanpa reload."""
     components.html(
         """
         <script>
@@ -887,7 +884,7 @@ def mount_instant_flyto_bridge() -> None:
             const doc = window.parent.document;
             const pwin = window.parent;
 
-            // Cegah slider / interaksi di panel floating "ketarik terus" saat cursor ditarik masuk ke iframe peta
+            // fix slider
             if (!doc.__mojokertoSliderGuardV2) {
                 doc.__mojokertoSliderGuardV2 = true;
                 let mapIframeLocked = false;
@@ -931,7 +928,7 @@ def mount_instant_flyto_bridge() -> None:
                 }, true);
             }
 
-            // Hilangkan kotak fokus hitam bawaan browser saat poligon/jalan Leaflet diklik
+            // Hilangkan kotak hitam 
             function stripLeafletFocusBox() {
                 doc.querySelectorAll('.st-key-map_canvas_layer iframe').forEach(function(ifr) {
                     if (!ifr.__noFocusLoadBound) {
@@ -954,7 +951,7 @@ def mount_instant_flyto_bridge() -> None:
                 new MutationObserver(stripLeafletFocusBox).observe(doc.body, { childList: true, subtree: true });
             }
 
-            // Klik kartu Jelajah Dataset / tombol Tampilkan Semua Layer tanpa reload seluruh halaman (via WebSocket)
+            // Klik Jelajah Dataset / tombol Tampilkan Semua Layer 
             if (!doc.__mojokertoSectorPresetBound) {
                 doc.__mojokertoSectorPresetBound = true;
                 function triggerPresetCard(el) {
@@ -1018,11 +1015,11 @@ def mount_instant_flyto_bridge() -> None:
                 const m = found.map;
                 const L = found.L;
 
-                // Geser sedikit ke timur pada layar desktop agar marker tidak tertutup panel kontrol kanan
+                //
                 const offsetLon = window.parent.innerWidth > 900 ? 0.0018 : 0;
                 m.flyTo([lat, lon + offsetLon], 17, { animate: true, duration: 0.7 });
 
-                // Beri ping lingkaran sorot sementara (hilang otomatis setelah 3.2 detik) & buka popup marker jika ada
+                // Beri ping lingkaran sorot sementara & buka popup marker
                 if (m.__tempPing && m.hasLayer(m.__tempPing)) {
                     m.removeLayer(m.__tempPing);
                 }
@@ -1043,7 +1040,7 @@ def mount_instant_flyto_bridge() -> None:
                     }, 3200);
                 }
 
-                // Buka popup marker yang cocok setelah animasi flyTo selesai
+                // Buka popup marker yang cocok setelah animasi
                 setTimeout(function() {
                     let opened = false;
                     m.eachLayer(function(layer) {
@@ -1082,7 +1079,7 @@ def mount_instant_flyto_bridge() -> None:
 
 def main() -> None:
     current_page = get_current_page()
-    # Sidebar navigasi selalu dirender untuk mobile drawer (CSS menyembunyikannya total pada desktop >= 901px)
+    # Sidebar selalu dirender untuk mobile drawer
     render_mobile_sidebar(current_page)
 
     engine = get_engine()

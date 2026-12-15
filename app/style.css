@@ -1,9 +1,5 @@
 /* ============================================================================
  * Stylesheet UI WebGIS — Geoportal Fasilitas Umum Kota Mojokerto
- * Mengadopsi Material 3 Civic Design System (Space Grotesk, Geist, Space Mono)
- * Responsive Rules:
- *   - Desktop (>= 901px) : Header tampil, Sidebar disembunyikan, Kontrol Peta mengambang di kanan peta
- *   - Mobile  (<= 900px) : Header disembunyikan, Sidebar tampil sebagai drawer navigasi, Kontrol Peta di bawah peta
  * ============================================================================ */
 
 :root {
@@ -119,7 +115,7 @@ h1, h2, h3, h4,
 }
 
 /* ----------------------------------------------------------------------------
- * RESPONSIVE DESKTOP (>= 901px): HILANGKAN SIDEBAR, TAMPILKAN HEADER
+ * RESPONSIVE DESKTOP (>= 901px):
  * ---------------------------------------------------------------------------- */
 @media (min-width: 901px) {
     section[data-testid="stSidebar"],
@@ -152,7 +148,7 @@ h1, h2, h3, h4,
 }
 
 /* ----------------------------------------------------------------------------
- * RESPONSIVE MOBILE (<= 900px): HILANGKAN HEADER, GUNAKAN SIDEBAR
+ * RESPONSIVE MOBILE
  * ---------------------------------------------------------------------------- */
 @media (max-width: 900px) {
     .site-header-wrap,

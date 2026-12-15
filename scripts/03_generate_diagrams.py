@@ -354,7 +354,7 @@ def generate_erd() -> Path:
     ax.text(
         10.62,
         1.12,
-        "ST_DWithin\n(500–3000 m)",
+        "ST_DWithin\n(0–3000 m)",
         fontsize=7.6,
         fontweight="bold",
         color="#B45309",
@@ -481,12 +481,11 @@ def generate_architecture() -> Path:
     ax.set_ylim(0, 10.2)
     ax.axis("off")
 
-    # Header mengikuti gaya slide panduan resmi
     ax.text(
         0.5,
         9.72,
-        "ARSITEKTUR SISTEM — MINI GEOPORTAL FASILITAS PUBLIK KOTA MOJOKERTO",
-        fontsize=14.0,
+        "ARSITEKTUR SISTEM 3 LAPIS — GEOPORTAL FASILITAS UMUM KOTA MOJOKERTO",
+        fontsize=13.5,
         fontweight="bold",
         color=NAVY,
         family="DejaVu Sans",
@@ -494,167 +493,317 @@ def generate_architecture() -> Path:
     ax.text(
         0.5,
         9.36,
-        "Mengacu pada diagram resmi panduan tugas IIG: Dari sumber data terbuka sampai pengguna melalui dua jalur layanan dari database PostGIS yang sama.",
-        fontsize=9.0,
+        "Desain SDI 3-Tier (Data Layer · Service & Logic Layer · Presentation Layer) dengan dua jalur layanan dari PostGIS yang sama.",
+        fontsize=8.8,
         color=SLATE,
         family="DejaVu Sans",
     )
 
-    # Layer 1: SUMBER DATA TERBUKA
+    # Band latar belakang untuk menegaskan 3 Lapis Arsitektur
+    tiers = [
+        (6.45, 2.65, "#EFF6FF", "#93C5FD", "LAPIS 1\nDATA LAYER"),
+        (3.45, 2.70, "#ECFDF5", "#6EE7B7", "LAPIS 2\nSERVICE & LOGIC"),
+        (0.45, 2.70, "#F8FAFC", "#CBD5E1", "LAPIS 3\nPRESENTATION"),
+    ]
+    for ty, th, tbg, tedge, tlbl in tiers:
+        band = FancyBboxPatch(
+            (0.35, ty),
+            13.3,
+            th,
+            boxstyle="round,pad=0.04,rounding_size=0.18",
+            facecolor=tbg,
+            edgecolor=tedge,
+            linewidth=1.2,
+            linestyle="--",
+            zorder=0,
+        )
+        ax.add_patch(band)
+        ax.text(
+            0.55,
+            ty + th / 2,
+            tlbl,
+            fontsize=8.2,
+            fontweight="bold",
+            color=NAVY,
+            va="center",
+            ha="left",
+            family="DejaVu Sans",
+            zorder=2,
+        )
+
+    # LAPIS 1: SUMBER DATA + ETL + POSTGIS (Lokal & Cloud)
     draw_arch_box(
         ax,
-        x=2.2,
-        y=7.65,
-        w=9.6,
-        h=1.28,
-        title="1. SUMBER DATA TERBUKA & RESMI",
+        x=2.15,
+        y=7.86,
+        w=5.15,
+        h=1.12,
+        title="Sumber Data Terbuka & ETL Python",
         lines=[
-            "BIG Geoservices RBI (BATAS_KECAMATAN_AR — 3 Kecamatan Kota Mojokerto)",
-            "OpenStreetMap Overpass API (Jaringan Jalan, Sekolah SD–SMK, Faskes RS/Puskesmas/Klinik · ODbL 1.0)",
+            "BIG RBI (BATAS_KECAMATAN_AR) & OSM Overpass API",
+            "scripts/01_fetch_and_clean_data.py (GeoPandas/Shapely)",
+            "Clip 3 Kec. · Centroid · EPSG:4326 · 7 Elemen Metadata",
         ],
-        bg=BLUE_LIGHT,
+        bg=WHITE,
         edge=BLUE,
-        badge="DATA SOURCE",
+        badge="AKUISISI & QA DATA",
     )
-
-    # Panah 1 -> 2
-    ax.annotate(
-        "",
-        xy=(7.0, 7.12),
-        xytext=(7.0, 7.62),
-        arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=2.4, mutation_scale=16),
-    )
-
-    # Layer 2: PERSIAPAN & VALIDASI
     draw_arch_box(
         ax,
-        x=2.2,
-        y=5.75,
-        w=9.6,
-        h=1.32,
-        title="2. PERSIAPAN, PEMBERSIHAN & VALIDASI DATA",
+        x=7.75,
+        y=7.86,
+        w=5.65,
+        h=1.12,
+        title="Skema & Reproduksibilitas Basis Data",
         lines=[
-            "Python (GeoPandas + Shapely + Pyogrio) · scripts/01_fetch_and_clean_data.py",
-            "Clip 3 Kecamatan · Perbaikan Geometri (make_valid) · Konversi Poligon->Centroid · Penyeragaman CRS EPSG:4326",
-            "Standardisasi Atribut snake_case · Pencatatan data/sumber_data.csv & data/metadata.csv (7 Elemen Wajib)",
+            "database/create_tables.sql · queries.sql · qa_akhir.sql",
+            "Backup: pg_dump -Fc -> database/backup.dump",
+            "Sinkronisasi Cloud: scripts/07_upload_to_supabase.py",
         ],
-        bg="#F1F5F9",
+        bg=WHITE,
         edge="#475569",
-        badge="ETL & QA",
+        badge="DDL & BACKUP",
     )
-
-    # Panah 2 -> 3
-    ax.annotate(
-        "",
-        xy=(7.0, 5.20),
-        xytext=(7.0, 5.72),
-        arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=2.4, mutation_scale=16),
-    )
-
-    # Layer 3: POSTGRESQL + POSTGIS (Pusat)
     draw_arch_box(
         ax,
-        x=1.8,
-        y=3.65,
-        w=10.4,
-        h=1.50,
-        title="3. POSTGRESQL 19 + POSTGIS 3.7.0 (Database: iig_mojokerto · Port 5434)",
+        x=2.15,
+        y=6.56,
+        w=11.25,
+        h=0.94,
+        title="PostgreSQL 19 + PostGIS 3.7.0 (Lokal: iig_mojokerto:5434  &  Cloud: Supabase PostGIS)",
         lines=[
-            "4 Tabel Spasial (batas_kecamatan, jaringan_jalan, sekolah, faskes) — PK id · FK kecamatan_id · GiST Index · SRID 4326",
-            "1 Tabel Nonspasial (metadata_dataset) · Spatial SQL (COUNT + ST_Intersects, Filter Wilayah, ST_DWithin, KNN <->)",
-            "Backup & Reproduksibilitas: database/create_tables.sql · database/queries.sql · database/backup.dump (pg_dump)",
+            "4 Tabel Spasial (batas_kecamatan, jaringan_jalan, sekolah, faskes) [PK, FK, GiST, CHECK] + metadata_dataset",
         ],
         bg=TEAL_LIGHT,
         edge=TEAL,
         title_color=NAVY,
         badge="SINGLE SOURCE OF TRUTH",
     )
+    ax.annotate("", xy=(4.7, 7.53), xytext=(4.7, 7.83), arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=2.0))
+    ax.annotate("", xy=(10.5, 7.53), xytext=(10.5, 7.83), arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=2.0))
 
-    # Cabang Dua Jalur
-    ax.plot([7.0, 7.0], [3.62, 3.18], color=TEAL, linewidth=2.4)
-    ax.plot([3.55, 10.45], [3.18, 3.18], color=TEAL, linewidth=2.4)
-    ax.annotate(
-        "",
-        xy=(3.55, 2.74),
-        xytext=(3.55, 3.18),
-        arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=2.4, mutation_scale=16),
-    )
-    ax.annotate(
-        "",
-        xy=(10.45, 2.74),
-        xytext=(10.45, 3.18),
-        arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=2.4, mutation_scale=16),
-    )
-
-    # Jalur Kiri: APLIKASI PYTHON / STREAMLIT
+    # LAPIS 2: SERVICE & LOGIC LAYER (Jalur A WebGIS + Jalur B GeoServer OGC)
     draw_arch_box(
         ax,
-        x=0.45,
-        y=0.92,
-        w=6.15,
-        h=1.80,
-        title="4A. APLIKASI WEBGIS PYTHON + STREAMLIT",
+        x=2.15,
+        y=3.70,
+        w=5.35,
+        h=2.22,
+        title="Jalur A: Modul Query Spasial Python",
         lines=[
-            "URL Lokal: http://localhost:8501 (app/app.py)",
-            "SQLAlchemy + psycopg2 -> Query Dinamis PostGIS",
-            "Peta Folium Interaktif · Filter Wilayah & Kategori",
-            "Slider Radius 500–3000 m · Statistik · Unduh CSV/GeoJSON · Metadata",
+            "app/db.py (SQLAlchemy 2.1 + psycopg2 + st.secrets + SSL)",
+            "• COUNT + ST_Intersects()  (Rekap & Kepadatan Kecamatan)",
+            "• ST_DWithin(geography)    (Cakupan Radius Faskes 0–3.000 m)",
+            "• ST_Buffer(geography)     (Zona Buffer Dinamis Real-Time)",
+            "• Operator KNN (<->)       (Konektivitas Jalan Terdekat)",
         ],
         bg=WHITE,
         edge=BLUE,
-        badge="JALUR 1: PORTAL WEB",
+        badge="APP LOGIC ENGINE",
     )
-
-    # Jalur Kanan: GEOSERVER -> WMS/WMTS/WFS -> QGIS
     draw_arch_box(
         ax,
-        x=7.40,
-        y=0.92,
-        w=6.15,
-        h=1.80,
-        title="4B. GEOSERVER 2.28.6 -> WMS / WMTS / WFS",
+        x=7.90,
+        y=3.70,
+        w=5.50,
+        h=2.22,
+        title="Jalur B: GeoServer 2.28.6 (mojokerto_iig)",
         lines=[
-            "URL Lokal: http://localhost:8080/geoserver (Workspace: mojokerto_iig)",
-            "PostGIS Store -> batas_kecamatan, faskes, sekolah, jaringan_jalan",
-            "Standar OGC Interoperabel (WMS 1.1.1/1.3.0 · WMTS · WFS 1.0/2.0)",
-            "Uji Klien Desktop GIS: QGIS 3.44 (Visualisasi Peta & Atribut WFS)",
+            "Port 8080 (JRE 17) · Store PostGIS iig_mojokerto (EPSG:4326)",
+            "• WMS 1.1.1 / 1.3.0 : GetCapabilities, GetMap, GetFeatureInfo",
+            "• WMTS 1.0.0 (GWC)  : TileMatrixSet EPSG:4326",
+            "• WFS 2.0.0         : GetFeature (GML & GeoJSON)",
+            "• Kartografi SLD 1.0: 4 Style di geoserver/styles/*.sld",
         ],
         bg=WHITE,
         edge=AMBER,
-        badge="JALUR 2: LAYANAN OGC",
+        badge="OGC STANDARDS SERVER",
     )
+    ax.annotate("", xy=(4.8, 5.95), xytext=(4.8, 6.56), arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=2.2))
+    ax.annotate("", xy=(10.6, 5.95), xytext=(10.6, 6.56), arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=2.2))
 
-    # Badge Footer sesuai slide resmi
-    pill = FancyBboxPatch(
-        (3.7, 0.20),
-        6.6,
-        0.46,
-        boxstyle="round,pad=0.04,rounding_size=0.22",
-        facecolor=NAVY,
-        edgecolor="none",
-        zorder=4,
+    # LAPIS 3: PRESENTATION & CLIENT LAYER
+    draw_arch_box(
+        ax,
+        x=2.15,
+        y=0.68,
+        w=5.35,
+        h=2.22,
+        title="Aplikasi WebGIS Streamlit + Folium",
+        lines=[
+            "Lokal: http://localhost:8501  |  Cloud: Streamlit Community Cloud",
+            "• Beranda Fullscreen + Pencarian + Popup Modal Kelompok 6",
+            "• Peta Interaktif + Kontrol 4 Layer + Simbol Custom + FlyTo Instan",
+            "• Daftar Fasilitas & Unduhan CSV / GeoJSON + Analisis Spasial",
+            "• Responsif Desktop (>=901px Header) & Mobile (<=900px Sidebar)",
+        ],
+        bg=WHITE,
+        edge=NAVY,
+        badge="KLIEN PORTAL WEB",
     )
-    ax.add_patch(pill)
-    ax.text(
-        7.0,
-        0.43,
-        "DUA JALUR LAYANAN DARI DATABASE POSTGIS YANG SAMA",
-        fontsize=9.4,
-        fontweight="bold",
-        color=WHITE,
-        ha="center",
-        va="center",
-        family="DejaVu Sans",
-        zorder=5,
+    draw_arch_box(
+        ax,
+        x=7.90,
+        y=0.68,
+        w=5.50,
+        h=2.22,
+        title="Klien Interoperabel Multi-Platform OGC",
+        lines=[
+            "Teruji aktual pada ≥ 2 Klien Independen:",
+            "1. QGIS Desktop 3.44.10 (WMS/WMTS + WFS Tabel Atribut Lengkap)",
+            "   Proyek siap buka: geoserver/uji_layanan_mojokerto.qgz",
+            "2. OpenLayers Web Client (Browser WMS Overlay + GetFeatureInfo)",
+            "3. Python HTTP/Requests Client (Otomatisasi QA & Benchmark P95)",
+        ],
+        bg=WHITE,
+        edge=TEAL,
+        badge="KLIEN OGC MULTI-KLIEN",
     )
+    ax.annotate("", xy=(4.8, 2.94), xytext=(4.8, 3.68), arrowprops=dict(arrowstyle="-|>", color=NAVY, lw=2.2))
+    ax.annotate("", xy=(10.6, 2.94), xytext=(10.6, 3.68), arrowprops=dict(arrowstyle="-|>", color=NAVY, lw=2.2))
 
     out_path = DOCS_DIR / "arsitektur_sistem.png"
     fig.savefig(out_path, dpi=300, bbox_inches="tight", facecolor=BG)
     plt.close(fig)
-    print(f"[OK] Diagram arsitektur disimpan ke {out_path}")
+    print(f"[OK] Diagram arsitektur 3 lapis disimpan ke {out_path}")
+    return out_path
+
+
+def generate_wireframe() -> Path:
+    """Bangkitkan diagram wireframe desain antarmuka Geoportal (Beranda, Peta, Analisis)."""
+    fig, ax = plt.subplots(figsize=(14.5, 5.8), dpi=300)
+    fig.patch.set_facecolor(BG)
+    ax.set_facecolor(BG)
+    ax.set_xlim(0, 14.5)
+    ax.set_ylim(0, 5.8)
+    ax.axis("off")
+
+    ax.text(
+        0.35, 5.45,
+        "WIREFRAME DESAIN ANTARMUKA — GEOPORTAL FASILITAS UMUM KOTA MOJOKERTO",
+        fontsize=12.5, fontweight="bold", color=NAVY, family="DejaVu Sans",
+    )
+    ax.text(
+        0.35, 5.14,
+        "Rancangan tiga layar utama (Material 3 Civic Design) serta adaptasi responsif Desktop (Header Atas) dan Mobile (Sidebar Drawer).",
+        fontsize=8.3, color=SLATE, family="DejaVu Sans",
+    )
+
+    def frame(x, y, w, h, title):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.12",
+                                    facecolor=WHITE, edgecolor=NAVY, linewidth=1.4, zorder=1))
+        ax.add_patch(FancyBboxPatch((x, y + h - 0.38), w, 0.38, boxstyle="round,pad=0.02,rounding_size=0.10",
+                                    facecolor=NAVY, edgecolor=NAVY, linewidth=1.0, zorder=2))
+        ax.text(x + 0.14, y + h - 0.19, title, fontsize=8.3, fontweight="bold", color=WHITE, va="center", zorder=3)
+
+    # Panel A: BERANDA (100vh)
+    frame(0.35, 0.35, 4.35, 4.55, "A. BERANDA (?page=home)")
+    ax.add_patch(plt.Rectangle((0.50, 4.08), 4.05, 0.34, facecolor="#1E293B", alpha=0.85, zorder=2))
+    ax.text(0.60, 4.25, "[Logo] Geoportal   | Beranda · Peta · Analisis", fontsize=6.6, color=WHITE, va="center", zorder=3)
+    ax.add_patch(FancyBboxPatch((0.55, 1.55), 3.95, 2.38, boxstyle="round,pad=0.02,rounding_size=0.10",
+                                facecolor="#E2E8F0", edgecolor=BLUE, linewidth=1.0, zorder=2))
+    ax.text(2.52, 3.60, "Badge Wilayah Mojokerto (3 Kec.)", fontsize=6.5, color=NAVY, ha="center", zorder=3)
+    ax.text(2.52, 3.25, "JUDUL HERO & DESKRIPSI", fontsize=8.2, fontweight="bold", color=NAVY, ha="center", zorder=3)
+    ax.add_patch(plt.Rectangle((0.75, 2.52), 2.70, 0.38, facecolor=WHITE, edgecolor=BORDER, zorder=3))
+    ax.add_patch(plt.Rectangle((3.52, 2.52), 0.78, 0.38, facecolor=NAVY, zorder=3))
+    ax.text(2.10, 2.71, "Searchbar (?page=peta&q=...)", fontsize=6.3, color=MUTED if 'MUTED' in globals() else SLATE, ha="center", va="center", zorder=4)
+    ax.text(3.91, 2.71, "Cari", fontsize=6.5, fontweight="bold", color=WHITE, ha="center", va="center", zorder=4)
+    for idx_b, lbl_b in enumerate(["RS/Pusk", "Sekolah", "Analisis"]):
+        ax.add_patch(FancyBboxPatch((0.75 + idx_b * 1.22, 2.02), 1.12, 0.30, boxstyle="round,pad=0.01,rounding_size=0.12",
+                                    facecolor=WHITE, edgecolor=BORDER, zorder=3))
+        ax.text(1.31 + idx_b * 1.22, 2.17, lbl_b, fontsize=6.1, color=NAVY, ha="center", va="center", zorder=4)
+    for k_i, k_lbl in enumerate(["39\nFasilitas", "3\nKecamatan", "4\nLayer"]):
+        ax.add_patch(FancyBboxPatch((0.55 + k_i * 1.35, 0.85), 1.25, 0.56, boxstyle="round,pad=0.01,rounding_size=0.08",
+                                    facecolor="#F1F5F9", edgecolor=BORDER, zorder=2))
+        ax.text(1.17 + k_i * 1.35, 1.13, k_lbl, fontsize=6.4, fontweight="bold", color=NAVY, ha="center", va="center", zorder=3)
+    ax.add_patch(FancyBboxPatch((1.35, 0.45), 2.35, 0.28, boxstyle="round,pad=0.01,rounding_size=0.10",
+                                facecolor=NAVY, edgecolor="none", zorder=2))
+    ax.text(2.52, 0.59, "Tombol Modal Popup Kelompok 6", fontsize=6.2, color=WHITE, ha="center", va="center", zorder=3)
+
+    # Panel B: PETA INTERAKTIF (Desktop + Floating Panel + Mobile)
+    frame(4.95, 0.35, 4.70, 4.55, "B. PETA INTERAKTIF (?page=peta)")
+    ax.add_patch(plt.Rectangle((5.10, 4.15), 4.40, 0.28, facecolor=NAVY, zorder=2))
+    ax.text(5.20, 4.29, "Header Terpadu (Desktop) | Sidebar >> (Mobile)", fontsize=6.4, color=WHITE, va="center", zorder=3)
+    for ci, cl in enumerate(["Semua", "Kesehatan", "Pendidikan", "Radius"]):
+        ax.add_patch(FancyBboxPatch((5.10 + ci * 1.08, 3.80), 1.00, 0.24, boxstyle="round,pad=0.01,rounding_size=0.10",
+                                    facecolor=TEAL_LIGHT, edgecolor=TEAL, zorder=2))
+        ax.text(5.60 + ci * 1.08, 3.92, cl, fontsize=6.0, color=NAVY, ha="center", va="center", zorder=3)
+    # Map canvas + Floating panel
+    ax.add_patch(plt.Rectangle((5.10, 1.50), 4.40, 2.20, facecolor="#DCFCE7", edgecolor=BORDER, zorder=2))
+    ax.text(6.30, 2.65, "Kanvas Peta Folium\n(Full-Width)\nSimbol Medkit & Toga\nBuffer & Batas Satelit", fontsize=6.8, color=SLATE, ha="center", va="center", zorder=3)
+    ax.add_patch(FancyBboxPatch((7.60, 1.60), 1.80, 2.02, boxstyle="round,pad=0.01,rounding_size=0.08",
+                                facecolor=WHITE, edgecolor=NAVY, linewidth=1.1, zorder=4))
+    ax.text(8.50, 3.45, "Kontrol Peta | Daftar", fontsize=6.0, fontweight="bold", color=NAVY, ha="center", zorder=5)
+    for li, ll in enumerate(["[ ] Batas", "[ ] Sekolah", "[ ] Faskes + 0m", "[ ] Jalan", "Basemap + Legenda"]):
+        ax.add_patch(plt.Rectangle((7.70, 3.08 - li * 0.30), 1.60, 0.22, facecolor="#F8FAFC", edgecolor=BORDER, zorder=5))
+        ax.text(7.76, 3.19 - li * 0.30, ll, fontsize=5.6, color=SLATE, va="center", zorder=6)
+    # 4 KPI + 4 Jelajah cards
+    ax.add_patch(plt.Rectangle((5.10, 0.96), 4.40, 0.44, facecolor=BLUE_LIGHT, edgecolor=BLUE, zorder=2))
+    ax.text(7.30, 1.18, "4 Kartu Statistik KPI Dinamis PostGIS", fontsize=6.4, fontweight="bold", color=NAVY, ha="center", va="center", zorder=3)
+    ax.add_patch(plt.Rectangle((5.10, 0.45), 4.40, 0.44, facecolor="#F1F5F9", edgecolor=BORDER, zorder=2))
+    ax.text(7.30, 0.67, "4 Kartu Jelajah Dataset (In-Place Switch Layer)", fontsize=6.4, color=NAVY, ha="center", va="center", zorder=3)
+
+    # Panel C: ANALISIS SPASIAL
+    frame(9.90, 0.35, 4.25, 4.55, "C. ANALISIS SPASIAL (?page=analisis)")
+    ax.add_patch(plt.Rectangle((10.05, 4.15), 3.95, 0.28, facecolor=NAVY, zorder=2))
+    ax.text(10.15, 4.29, "Header Terpadu + Judul Analisis Spasial", fontsize=6.4, color=WHITE, va="center", zorder=3)
+    ax.add_patch(FancyBboxPatch((10.05, 3.55), 3.95, 0.48, boxstyle="round,pad=0.01,rounding_size=0.06",
+                                facecolor="#F1F5F9", edgecolor=BORDER, zorder=2))
+    ax.text(12.02, 3.79, "Bar Filter Inline: Kec | Sekolah | Faskes | Slider Radius", fontsize=6.2, color=NAVY, ha="center", va="center", zorder=3)
+    ax.add_patch(FancyBboxPatch((10.05, 2.35), 1.90, 1.08, boxstyle="round,pad=0.01,rounding_size=0.06",
+                                facecolor=WHITE, edgecolor=BLUE, zorder=2))
+    ax.text(11.00, 2.89, "Progress Bar\nDistribusi Fasilitas\nper Kecamatan", fontsize=6.3, color=NAVY, ha="center", va="center", zorder=3)
+    ax.add_patch(FancyBboxPatch((12.10, 2.35), 1.90, 1.08, boxstyle="round,pad=0.01,rounding_size=0.06",
+                                facecolor=WHITE, edgecolor=TEAL, zorder=2))
+    ax.text(13.05, 2.89, "Progress Bar\nCakupan Radius\nST_DWithin", fontsize=6.3, color=NAVY, ha="center", va="center", zorder=3)
+    ax.add_patch(plt.Rectangle((10.05, 1.40), 3.95, 0.84, facecolor=TEAL_LIGHT, edgecolor=TEAL, zorder=2))
+    ax.text(12.02, 1.82, "Tabel Rekapitulasi SQL + Grafik Batang Perbandingan", fontsize=6.4, color=NAVY, ha="center", va="center", zorder=3)
+    ax.add_patch(plt.Rectangle((10.05, 0.45), 3.95, 0.84, facecolor=AMBER_LIGHT, edgecolor=AMBER, zorder=2))
+    ax.text(12.02, 0.87, "Tabel Sekolah Terdekat + Tabel KNN Jalan (<->)", fontsize=6.4, color=NAVY, ha="center", va="center", zorder=3)
+
+    out_path = DOCS_DIR / "wireframe_antarmuka.png"
+    fig.savefig(out_path, dpi=300, bbox_inches="tight", facecolor=BG)
+    plt.close(fig)
+    print(f"[OK] Diagram wireframe disimpan ke {out_path}")
+    return out_path
+
+
+def generate_input_query_map_flow() -> Path:
+    """Bangkitkan diagram alur Input Pengguna -> Query PostGIS -> Render Peta."""
+    fig, ax = plt.subplots(figsize=(13.5, 2.7), dpi=300)
+    fig.patch.set_facecolor(BG)
+    ax.set_facecolor(BG)
+    ax.set_xlim(0, 13.5)
+    ax.set_ylim(0, 2.7)
+    ax.axis("off")
+
+    ax.text(
+        0.3, 2.38,
+        "ALUR DATA DINAMIS APLIKASI WEBGIS: INPUT PENGGUNA  →  QUERY SPASIAL POSTGIS  →  PETA & STATISTIK",
+        fontsize=10.0, fontweight="bold", color=NAVY, family="DejaVu Sans",
+    )
+
+    steps = [
+        (0.3, "1. INPUT PENGGUNA", ["Centang 4 Layer & Filter", "Pilih Kecamatan / Kategori", "Geser Slider Radius 0–3000m", "Cari / Klik Daftar Fasilitas"], BLUE_LIGHT, BLUE),
+        (3.65, "2. PARAMETER APP", ["app/app.py + st.session_state", "Validasi Pilihan & Preset", "Panggil Fungsi app/db.py", "Query Terparameterisasi SQL"], "#F1F5F9", "#475569"),
+        (7.00, "3. PROSES POSTGIS", ["Eksekusi via SQLAlchemy+GiST", "ST_Intersects & ST_DWithin", "ST_Buffer(geography, r)", "ST_AsBinary(geom) -> WKB"], TEAL_LIGHT, TEAL),
+        (10.35, "4. RENDER PETA & KPI", ["GeoPandas -> Folium + Leaflet", "Layer + Buffer + Legenda Aktif", "4 Kartu KPI + Unduh CSV/JSON", "Zoom FlyTo Instan (Tanpa Reload)"], AMBER_LIGHT, AMBER),
+    ]
+    for idx_s, (sx, title, lines, bg, edge) in enumerate(steps):
+        draw_arch_box(ax, sx, 0.25, 2.85, 1.85, title, lines, bg=bg, edge=edge)
+        if idx_s < len(steps) - 1:
+            ax.annotate("", xy=(sx + 3.30, 1.17), xytext=(sx + 2.90, 1.17),
+                        arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=2.2, mutation_scale=15))
+
+    out_path = DOCS_DIR / "alur_input_query_peta.png"
+    fig.savefig(out_path, dpi=300, bbox_inches="tight", facecolor=BG)
+    plt.close(fig)
+    print(f"[OK] Diagram alur Input->Query->Peta disimpan ke {out_path}")
     return out_path
 
 
 if __name__ == "__main__":
     generate_erd()
     generate_architecture()
+    generate_wireframe()
+    generate_input_query_map_flow()

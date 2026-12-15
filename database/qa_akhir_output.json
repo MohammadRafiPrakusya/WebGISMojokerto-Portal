@@ -1,0 +1,593 @@
+{
+  "generated_at": "2026-12-13T16:54:20.123739",
+  "database": "localhost:5434/iig_mojokerto",
+  "blocks": [
+    {
+      "index": 1,
+      "title": "1. Identitas Database & Versi PostgreSQL / PostGIS",
+      "columns": [
+        "database_aktif",
+        "pengguna_db",
+        "versi_postgresql",
+        "versi_postgis"
+      ],
+      "rows": [
+        {
+          "database_aktif": "iig_mojokerto",
+          "pengguna_db": "postgres",
+          "versi_postgresql": "PostgreSQL 19.0",
+          "versi_postgis": "3.7.0"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "title": "2. Audit Kualitas Geometri, SRID, dan Jumlah Fitur 4 Tabel Spasial + Metadata",
+      "columns": [
+        "nama_tabel",
+        "jumlah_baris",
+        "tipe_geometri",
+        "srid_min",
+        "srid_max",
+        "geom_null",
+        "geom_kosong",
+        "geom_tidak_valid"
+      ],
+      "rows": [
+        {
+          "nama_tabel": "batas_kecamatan",
+          "jumlah_baris": "3",
+          "tipe_geometri": "MULTIPOLYGON",
+          "srid_min": "4326",
+          "srid_max": "4326",
+          "geom_null": "0",
+          "geom_kosong": "0",
+          "geom_tidak_valid": "0"
+        },
+        {
+          "nama_tabel": "faskes",
+          "jumlah_baris": "10",
+          "tipe_geometri": "POINT",
+          "srid_min": "4326",
+          "srid_max": "4326",
+          "geom_null": "0",
+          "geom_kosong": "0",
+          "geom_tidak_valid": "0"
+        },
+        {
+          "nama_tabel": "jaringan_jalan",
+          "jumlah_baris": "2302",
+          "tipe_geometri": "LINESTRING",
+          "srid_min": "4326",
+          "srid_max": "4326",
+          "geom_null": "0",
+          "geom_kosong": "0",
+          "geom_tidak_valid": "0"
+        },
+        {
+          "nama_tabel": "metadata_dataset",
+          "jumlah_baris": "4",
+          "tipe_geometri": "NONSPASIAL",
+          "srid_min": "0",
+          "srid_max": "0",
+          "geom_null": "0",
+          "geom_kosong": "0",
+          "geom_tidak_valid": "0"
+        },
+        {
+          "nama_tabel": "sekolah",
+          "jumlah_baris": "29",
+          "tipe_geometri": "POINT",
+          "srid_min": "4326",
+          "srid_max": "4326",
+          "geom_null": "0",
+          "geom_kosong": "0",
+          "geom_tidak_valid": "0"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "title": "3. Audit Constraint (PRIMARY KEY, FOREIGN KEY, CHECK, UNIQUE)",
+      "columns": [
+        "nama_tabel",
+        "tipe_constraint",
+        "nama_constraint"
+      ],
+      "rows": [
+        {
+          "nama_tabel": "batas_kecamatan",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "batas_kecamatan_geom_not_null"
+        },
+        {
+          "nama_tabel": "batas_kecamatan",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "batas_kecamatan_id_not_null"
+        },
+        {
+          "nama_tabel": "batas_kecamatan",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "batas_kecamatan_kode_kecamatan_not_null"
+        },
+        {
+          "nama_tabel": "batas_kecamatan",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "batas_kecamatan_kota_not_null"
+        },
+        {
+          "nama_tabel": "batas_kecamatan",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "batas_kecamatan_luas_km2_check"
+        },
+        {
+          "nama_tabel": "batas_kecamatan",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "batas_kecamatan_luas_km2_not_null"
+        },
+        {
+          "nama_tabel": "batas_kecamatan",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "batas_kecamatan_nama_kecamatan_not_null"
+        },
+        {
+          "nama_tabel": "batas_kecamatan",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "batas_kecamatan_provinsi_not_null"
+        },
+        {
+          "nama_tabel": "batas_kecamatan",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "batas_kecamatan_sumber_not_null"
+        },
+        {
+          "nama_tabel": "batas_kecamatan",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "chk_batas_kecamatan_valid"
+        },
+        {
+          "nama_tabel": "batas_kecamatan",
+          "tipe_constraint": "PRIMARY KEY",
+          "nama_constraint": "batas_kecamatan_pkey"
+        },
+        {
+          "nama_tabel": "batas_kecamatan",
+          "tipe_constraint": "UNIQUE",
+          "nama_constraint": "batas_kecamatan_kode_kecamatan_key"
+        },
+        {
+          "nama_tabel": "batas_kecamatan",
+          "tipe_constraint": "UNIQUE",
+          "nama_constraint": "batas_kecamatan_nama_kecamatan_key"
+        },
+        {
+          "nama_tabel": "faskes",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "chk_faskes_valid"
+        },
+        {
+          "nama_tabel": "faskes",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "faskes_alamat_not_null"
+        },
+        {
+          "nama_tabel": "faskes",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "faskes_asal_geometri_not_null"
+        },
+        {
+          "nama_tabel": "faskes",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "faskes_geom_not_null"
+        },
+        {
+          "nama_tabel": "faskes",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "faskes_id_not_null"
+        },
+        {
+          "nama_tabel": "faskes",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "faskes_jenis_faskes_check"
+        },
+        {
+          "nama_tabel": "faskes",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "faskes_jenis_faskes_not_null"
+        },
+        {
+          "nama_tabel": "faskes",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "faskes_kecamatan_id_not_null"
+        },
+        {
+          "nama_tabel": "faskes",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "faskes_kecamatan_not_null"
+        },
+        {
+          "nama_tabel": "faskes",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "faskes_nama_not_null"
+        },
+        {
+          "nama_tabel": "faskes",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "faskes_operator_not_null"
+        },
+        {
+          "nama_tabel": "faskes",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "faskes_sumber_not_null"
+        },
+        {
+          "nama_tabel": "faskes",
+          "tipe_constraint": "FOREIGN KEY",
+          "nama_constraint": "faskes_kecamatan_id_fkey"
+        },
+        {
+          "nama_tabel": "faskes",
+          "tipe_constraint": "PRIMARY KEY",
+          "nama_constraint": "faskes_pkey"
+        },
+        {
+          "nama_tabel": "jaringan_jalan",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "chk_jaringan_jalan_valid"
+        },
+        {
+          "nama_tabel": "jaringan_jalan",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "jaringan_jalan_geom_not_null"
+        },
+        {
+          "nama_tabel": "jaringan_jalan",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "jaringan_jalan_id_not_null"
+        },
+        {
+          "nama_tabel": "jaringan_jalan",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "jaringan_jalan_kecamatan_not_null"
+        },
+        {
+          "nama_tabel": "jaringan_jalan",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "jaringan_jalan_kelas_jalan_check"
+        },
+        {
+          "nama_tabel": "jaringan_jalan",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "jaringan_jalan_kelas_jalan_not_null"
+        },
+        {
+          "nama_tabel": "jaringan_jalan",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "jaringan_jalan_nama_jalan_not_null"
+        },
+        {
+          "nama_tabel": "jaringan_jalan",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "jaringan_jalan_panjang_m_check"
+        },
+        {
+          "nama_tabel": "jaringan_jalan",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "jaringan_jalan_panjang_m_not_null"
+        },
+        {
+          "nama_tabel": "jaringan_jalan",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "jaringan_jalan_permukaan_not_null"
+        },
+        {
+          "nama_tabel": "jaringan_jalan",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "jaringan_jalan_satu_arah_not_null"
+        },
+        {
+          "nama_tabel": "jaringan_jalan",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "jaringan_jalan_sumber_not_null"
+        },
+        {
+          "nama_tabel": "jaringan_jalan",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "jaringan_jalan_tipe_highway_not_null"
+        },
+        {
+          "nama_tabel": "jaringan_jalan",
+          "tipe_constraint": "FOREIGN KEY",
+          "nama_constraint": "jaringan_jalan_kecamatan_id_fkey"
+        },
+        {
+          "nama_tabel": "jaringan_jalan",
+          "tipe_constraint": "PRIMARY KEY",
+          "nama_constraint": "jaringan_jalan_pkey"
+        },
+        {
+          "nama_tabel": "metadata_dataset",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "metadata_dataset_crs_not_null"
+        },
+        {
+          "nama_tabel": "metadata_dataset",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "metadata_dataset_dibuat_pada_not_null"
+        },
+        {
+          "nama_tabel": "metadata_dataset",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "metadata_dataset_id_not_null"
+        },
+        {
+          "nama_tabel": "metadata_dataset",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "metadata_dataset_jumlah_fitur_check"
+        },
+        {
+          "nama_tabel": "metadata_dataset",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "metadata_dataset_jumlah_fitur_not_null"
+        },
+        {
+          "nama_tabel": "metadata_dataset",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "metadata_dataset_kualitas_batasan_not_null"
+        },
+        {
+          "nama_tabel": "metadata_dataset",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "metadata_dataset_lisensi_not_null"
+        },
+        {
+          "nama_tabel": "metadata_dataset",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "metadata_dataset_nama_dataset_not_null"
+        },
+        {
+          "nama_tabel": "metadata_dataset",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "metadata_dataset_nama_tabel_not_null"
+        },
+        {
+          "nama_tabel": "metadata_dataset",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "metadata_dataset_sumber_produsen_not_null"
+        },
+        {
+          "nama_tabel": "metadata_dataset",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "metadata_dataset_tahun_pengambilan_not_null"
+        },
+        {
+          "nama_tabel": "metadata_dataset",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "metadata_dataset_tipe_geometri_not_null"
+        },
+        {
+          "nama_tabel": "metadata_dataset",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "metadata_dataset_url_sumber_not_null"
+        },
+        {
+          "nama_tabel": "metadata_dataset",
+          "tipe_constraint": "PRIMARY KEY",
+          "nama_constraint": "metadata_dataset_pkey"
+        },
+        {
+          "nama_tabel": "metadata_dataset",
+          "tipe_constraint": "UNIQUE",
+          "nama_constraint": "metadata_dataset_nama_tabel_key"
+        },
+        {
+          "nama_tabel": "sekolah",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "chk_sekolah_valid"
+        },
+        {
+          "nama_tabel": "sekolah",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "sekolah_alamat_not_null"
+        },
+        {
+          "nama_tabel": "sekolah",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "sekolah_asal_geometri_not_null"
+        },
+        {
+          "nama_tabel": "sekolah",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "sekolah_geom_not_null"
+        },
+        {
+          "nama_tabel": "sekolah",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "sekolah_id_not_null"
+        },
+        {
+          "nama_tabel": "sekolah",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "sekolah_jenjang_check"
+        },
+        {
+          "nama_tabel": "sekolah",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "sekolah_jenjang_not_null"
+        },
+        {
+          "nama_tabel": "sekolah",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "sekolah_kecamatan_id_not_null"
+        },
+        {
+          "nama_tabel": "sekolah",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "sekolah_kecamatan_not_null"
+        },
+        {
+          "nama_tabel": "sekolah",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "sekolah_nama_not_null"
+        },
+        {
+          "nama_tabel": "sekolah",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "sekolah_status_sekolah_not_null"
+        },
+        {
+          "nama_tabel": "sekolah",
+          "tipe_constraint": "CHECK",
+          "nama_constraint": "sekolah_sumber_not_null"
+        },
+        {
+          "nama_tabel": "sekolah",
+          "tipe_constraint": "FOREIGN KEY",
+          "nama_constraint": "sekolah_kecamatan_id_fkey"
+        },
+        {
+          "nama_tabel": "sekolah",
+          "tipe_constraint": "PRIMARY KEY",
+          "nama_constraint": "sekolah_pkey"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "title": "4. Audit Indeks Spasial GiST dan Indeks Pendukung",
+      "columns": [
+        "nama_tabel",
+        "nama_indeks",
+        "metode_indeks"
+      ],
+      "rows": [
+        {
+          "nama_tabel": "batas_kecamatan",
+          "nama_indeks": "batas_kecamatan_kode_kecamatan_key",
+          "metode_indeks": "B-Tree"
+        },
+        {
+          "nama_tabel": "batas_kecamatan",
+          "nama_indeks": "batas_kecamatan_nama_kecamatan_key",
+          "metode_indeks": "B-Tree"
+        },
+        {
+          "nama_tabel": "batas_kecamatan",
+          "nama_indeks": "batas_kecamatan_pkey",
+          "metode_indeks": "B-Tree"
+        },
+        {
+          "nama_tabel": "batas_kecamatan",
+          "nama_indeks": "idx_batas_kecamatan_geom",
+          "metode_indeks": "GiST"
+        },
+        {
+          "nama_tabel": "faskes",
+          "nama_indeks": "faskes_pkey",
+          "metode_indeks": "B-Tree"
+        },
+        {
+          "nama_tabel": "faskes",
+          "nama_indeks": "idx_faskes_geom",
+          "metode_indeks": "GiST"
+        },
+        {
+          "nama_tabel": "faskes",
+          "nama_indeks": "idx_faskes_jenis",
+          "metode_indeks": "B-Tree"
+        },
+        {
+          "nama_tabel": "faskes",
+          "nama_indeks": "idx_faskes_kecamatan_id",
+          "metode_indeks": "B-Tree"
+        },
+        {
+          "nama_tabel": "jaringan_jalan",
+          "nama_indeks": "idx_jaringan_jalan_geom",
+          "metode_indeks": "GiST"
+        },
+        {
+          "nama_tabel": "jaringan_jalan",
+          "nama_indeks": "idx_jaringan_jalan_kecamatan_id",
+          "metode_indeks": "B-Tree"
+        },
+        {
+          "nama_tabel": "jaringan_jalan",
+          "nama_indeks": "idx_jaringan_jalan_kelas",
+          "metode_indeks": "B-Tree"
+        },
+        {
+          "nama_tabel": "jaringan_jalan",
+          "nama_indeks": "jaringan_jalan_pkey",
+          "metode_indeks": "B-Tree"
+        },
+        {
+          "nama_tabel": "metadata_dataset",
+          "nama_indeks": "metadata_dataset_nama_tabel_key",
+          "metode_indeks": "B-Tree"
+        },
+        {
+          "nama_tabel": "metadata_dataset",
+          "nama_indeks": "metadata_dataset_pkey",
+          "metode_indeks": "B-Tree"
+        },
+        {
+          "nama_tabel": "sekolah",
+          "nama_indeks": "idx_sekolah_geom",
+          "metode_indeks": "GiST"
+        },
+        {
+          "nama_tabel": "sekolah",
+          "nama_indeks": "idx_sekolah_jenjang",
+          "metode_indeks": "B-Tree"
+        },
+        {
+          "nama_tabel": "sekolah",
+          "nama_indeks": "idx_sekolah_kecamatan_id",
+          "metode_indeks": "B-Tree"
+        },
+        {
+          "nama_tabel": "sekolah",
+          "nama_indeks": "sekolah_pkey",
+          "metode_indeks": "B-Tree"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "title": "5. Audit Integritas Spasial FK Kecamatan vs ST_Intersects & Kelengkapan Metadata",
+      "columns": [
+        "pemeriksaan",
+        "jumlah_temuan",
+        "status"
+      ],
+      "rows": [
+        {
+          "pemeriksaan": "sekolah_tanpa_kecamatan_id",
+          "jumlah_temuan": "0",
+          "status": "LULUS"
+        },
+        {
+          "pemeriksaan": "sekolah_di_luar_poligon_kecamatan",
+          "jumlah_temuan": "0",
+          "status": "LULUS"
+        },
+        {
+          "pemeriksaan": "faskes_tanpa_kecamatan_id",
+          "jumlah_temuan": "0",
+          "status": "LULUS"
+        },
+        {
+          "pemeriksaan": "faskes_di_luar_poligon_kecamatan",
+          "jumlah_temuan": "0",
+          "status": "LULUS"
+        },
+        {
+          "pemeriksaan": "metadata_7_elemen_tidak_lengkap",
+          "jumlah_temuan": "0",
+          "status": "LULUS"
+        }
+      ]
+    }
+  ]
+}

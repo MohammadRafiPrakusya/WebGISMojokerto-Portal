@@ -1,0 +1,125 @@
+==============================================================================
+HASIL EKSEKUSI QA BASIS DATA AKHIR (database/qa_akhir.sql)
+Waktu Eksekusi : 2026-12-13 16:54:20
+Target DB      : postgres@localhost:5434/iig_mojokerto
+==============================================================================
+
+[1] 1. Identitas Database & Versi PostgreSQL / PostGIS
+database_aktif | pengguna_db | versi_postgresql | versi_postgis
+---------------+-------------+------------------+--------------
+iig_mojokerto  | postgres    | PostgreSQL 19.0  | 3.7.0        
+
+[2] 2. Audit Kualitas Geometri, SRID, dan Jumlah Fitur 4 Tabel Spasial + Metadata
+nama_tabel       | jumlah_baris | tipe_geometri | srid_min | srid_max | geom_null | geom_kosong | geom_tidak_valid
+-----------------+--------------+---------------+----------+----------+-----------+-------------+-----------------
+batas_kecamatan  | 3            | MULTIPOLYGON  | 4326     | 4326     | 0         | 0           | 0               
+faskes           | 10           | POINT         | 4326     | 4326     | 0         | 0           | 0               
+jaringan_jalan   | 2302         | LINESTRING    | 4326     | 4326     | 0         | 0           | 0               
+metadata_dataset | 4            | NONSPASIAL    | 0        | 0        | 0         | 0           | 0               
+sekolah          | 29           | POINT         | 4326     | 4326     | 0         | 0           | 0               
+
+[3] 3. Audit Constraint (PRIMARY KEY, FOREIGN KEY, CHECK, UNIQUE)
+nama_tabel       | tipe_constraint | nama_constraint                            
+-----------------+-----------------+--------------------------------------------
+batas_kecamatan  | CHECK           | batas_kecamatan_geom_not_null              
+batas_kecamatan  | CHECK           | batas_kecamatan_id_not_null                
+batas_kecamatan  | CHECK           | batas_kecamatan_kode_kecamatan_not_null    
+batas_kecamatan  | CHECK           | batas_kecamatan_kota_not_null              
+batas_kecamatan  | CHECK           | batas_kecamatan_luas_km2_check             
+batas_kecamatan  | CHECK           | batas_kecamatan_luas_km2_not_null          
+batas_kecamatan  | CHECK           | batas_kecamatan_nama_kecamatan_not_null    
+batas_kecamatan  | CHECK           | batas_kecamatan_provinsi_not_null          
+batas_kecamatan  | CHECK           | batas_kecamatan_sumber_not_null            
+batas_kecamatan  | CHECK           | chk_batas_kecamatan_valid                  
+batas_kecamatan  | PRIMARY KEY     | batas_kecamatan_pkey                       
+batas_kecamatan  | UNIQUE          | batas_kecamatan_kode_kecamatan_key         
+batas_kecamatan  | UNIQUE          | batas_kecamatan_nama_kecamatan_key         
+faskes           | CHECK           | chk_faskes_valid                           
+faskes           | CHECK           | faskes_alamat_not_null                     
+faskes           | CHECK           | faskes_asal_geometri_not_null              
+faskes           | CHECK           | faskes_geom_not_null                       
+faskes           | CHECK           | faskes_id_not_null                         
+faskes           | CHECK           | faskes_jenis_faskes_check                  
+faskes           | CHECK           | faskes_jenis_faskes_not_null               
+faskes           | CHECK           | faskes_kecamatan_id_not_null               
+faskes           | CHECK           | faskes_kecamatan_not_null                  
+faskes           | CHECK           | faskes_nama_not_null                       
+faskes           | CHECK           | faskes_operator_not_null                   
+faskes           | CHECK           | faskes_sumber_not_null                     
+faskes           | FOREIGN KEY     | faskes_kecamatan_id_fkey                   
+faskes           | PRIMARY KEY     | faskes_pkey                                
+jaringan_jalan   | CHECK           | chk_jaringan_jalan_valid                   
+jaringan_jalan   | CHECK           | jaringan_jalan_geom_not_null               
+jaringan_jalan   | CHECK           | jaringan_jalan_id_not_null                 
+jaringan_jalan   | CHECK           | jaringan_jalan_kecamatan_not_null          
+jaringan_jalan   | CHECK           | jaringan_jalan_kelas_jalan_check           
+jaringan_jalan   | CHECK           | jaringan_jalan_kelas_jalan_not_null        
+jaringan_jalan   | CHECK           | jaringan_jalan_nama_jalan_not_null         
+jaringan_jalan   | CHECK           | jaringan_jalan_panjang_m_check             
+jaringan_jalan   | CHECK           | jaringan_jalan_panjang_m_not_null          
+jaringan_jalan   | CHECK           | jaringan_jalan_permukaan_not_null          
+jaringan_jalan   | CHECK           | jaringan_jalan_satu_arah_not_null          
+jaringan_jalan   | CHECK           | jaringan_jalan_sumber_not_null             
+jaringan_jalan   | CHECK           | jaringan_jalan_tipe_highway_not_null       
+jaringan_jalan   | FOREIGN KEY     | jaringan_jalan_kecamatan_id_fkey           
+jaringan_jalan   | PRIMARY KEY     | jaringan_jalan_pkey                        
+metadata_dataset | CHECK           | metadata_dataset_crs_not_null              
+metadata_dataset | CHECK           | metadata_dataset_dibuat_pada_not_null      
+metadata_dataset | CHECK           | metadata_dataset_id_not_null               
+metadata_dataset | CHECK           | metadata_dataset_jumlah_fitur_check        
+metadata_dataset | CHECK           | metadata_dataset_jumlah_fitur_not_null     
+metadata_dataset | CHECK           | metadata_dataset_kualitas_batasan_not_null 
+metadata_dataset | CHECK           | metadata_dataset_lisensi_not_null          
+metadata_dataset | CHECK           | metadata_dataset_nama_dataset_not_null     
+metadata_dataset | CHECK           | metadata_dataset_nama_tabel_not_null       
+metadata_dataset | CHECK           | metadata_dataset_sumber_produsen_not_null  
+metadata_dataset | CHECK           | metadata_dataset_tahun_pengambilan_not_null
+metadata_dataset | CHECK           | metadata_dataset_tipe_geometri_not_null    
+metadata_dataset | CHECK           | metadata_dataset_url_sumber_not_null       
+metadata_dataset | PRIMARY KEY     | metadata_dataset_pkey                      
+metadata_dataset | UNIQUE          | metadata_dataset_nama_tabel_key            
+sekolah          | CHECK           | chk_sekolah_valid                          
+sekolah          | CHECK           | sekolah_alamat_not_null                    
+sekolah          | CHECK           | sekolah_asal_geometri_not_null             
+sekolah          | CHECK           | sekolah_geom_not_null                      
+sekolah          | CHECK           | sekolah_id_not_null                        
+sekolah          | CHECK           | sekolah_jenjang_check                      
+sekolah          | CHECK           | sekolah_jenjang_not_null                   
+sekolah          | CHECK           | sekolah_kecamatan_id_not_null              
+sekolah          | CHECK           | sekolah_kecamatan_not_null                 
+sekolah          | CHECK           | sekolah_nama_not_null                      
+sekolah          | CHECK           | sekolah_status_sekolah_not_null            
+sekolah          | CHECK           | sekolah_sumber_not_null                    
+sekolah          | FOREIGN KEY     | sekolah_kecamatan_id_fkey                  
+sekolah          | PRIMARY KEY     | sekolah_pkey                               
+
+[4] 4. Audit Indeks Spasial GiST dan Indeks Pendukung
+nama_tabel       | nama_indeks                        | metode_indeks
+-----------------+------------------------------------+--------------
+batas_kecamatan  | batas_kecamatan_kode_kecamatan_key | B-Tree       
+batas_kecamatan  | batas_kecamatan_nama_kecamatan_key | B-Tree       
+batas_kecamatan  | batas_kecamatan_pkey               | B-Tree       
+batas_kecamatan  | idx_batas_kecamatan_geom           | GiST         
+faskes           | faskes_pkey                        | B-Tree       
+faskes           | idx_faskes_geom                    | GiST         
+faskes           | idx_faskes_jenis                   | B-Tree       
+faskes           | idx_faskes_kecamatan_id            | B-Tree       
+jaringan_jalan   | idx_jaringan_jalan_geom            | GiST         
+jaringan_jalan   | idx_jaringan_jalan_kecamatan_id    | B-Tree       
+jaringan_jalan   | idx_jaringan_jalan_kelas           | B-Tree       
+jaringan_jalan   | jaringan_jalan_pkey                | B-Tree       
+metadata_dataset | metadata_dataset_nama_tabel_key    | B-Tree       
+metadata_dataset | metadata_dataset_pkey              | B-Tree       
+sekolah          | idx_sekolah_geom                   | GiST         
+sekolah          | idx_sekolah_jenjang                | B-Tree       
+sekolah          | idx_sekolah_kecamatan_id           | B-Tree       
+sekolah          | sekolah_pkey                       | B-Tree       
+
+[5] 5. Audit Integritas Spasial FK Kecamatan vs ST_Intersects & Kelengkapan Metadata
+pemeriksaan                       | jumlah_temuan | status
+----------------------------------+---------------+-------
+sekolah_tanpa_kecamatan_id        | 0             | LULUS 
+sekolah_di_luar_poligon_kecamatan | 0             | LULUS 
+faskes_tanpa_kecamatan_id         | 0             | LULUS 
+faskes_di_luar_poligon_kecamatan  | 0             | LULUS 
+metadata_7_elemen_tidak_lengkap   | 0             | LULUS 
