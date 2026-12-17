@@ -1,11 +1,3 @@
-"""
-Modul Koneksi dan Query Spasial Dinamis PostgreSQL / PostGIS
-untuk Aplikasi WebGIS Infrastruktur Informasi Geospasial Kota Mojokerto.
-
-Seluruh peta, filter, analisis radius, statistik, dan metadata dibaca langsung
-dari database PostGIS menggunakan query SQL terparameterisasi melalui SQLAlchemy + psycopg2.
-"""
-
 from __future__ import annotations
 
 import os
@@ -25,7 +17,7 @@ load_dotenv(ROOT_DIR / ".env")
 
 
 def _get_setting(key: str, default: str = "") -> str:
-    """Baca konfigurasi dari environment (.env) lalu fallback ke Streamlit Secrets (Cloud)."""
+    """Baca konfigurasi dari environment (.env) lalu fallback ke Streamlit Secrets."""
     val = os.getenv(key)
     if val is not None and str(val).strip() != "":
         return str(val).strip()
@@ -66,7 +58,7 @@ def create_db_engine() -> Engine:
 
     db_url = cfg["database_url"]
     if db_url:
-        # Normalisasi skema postgres:// -> postgresql+psycopg2:// (umum pada Supabase/Neon)
+        # Normalisasi skema postgres:// -> postgresql+psycopg2:// 
         if db_url.startswith("postgres://"):
             db_url = "postgresql+psycopg2://" + db_url[len("postgres://"):]
         elif db_url.startswith("postgresql://"):
@@ -128,7 +120,7 @@ def _read_gdf(
 
 
 def test_connection(engine: Engine) -> tuple[bool, dict[str, Any]]:
-    """Uji koneksi PostgreSQL/PostGIS dan kembalikan info versi serta ringkasan tabel."""
+    """Uji koneksi PostgreSQL/PostGIS   """
     try:
         with engine.connect() as conn:
             pg_ver = conn.execute(
@@ -233,7 +225,7 @@ def get_filter_options(engine: Engine) -> dict[str, list[str]]:
 
 
 def query_batas_kecamatan(engine: Engine, kecamatan: str) -> gpd.GeoDataFrame:
-    """Ambil batas kecamatan beserta hitungan fasilitas per kecamatan (ST_Intersects)."""
+    """Ambil batas kecamatan beserta hitungan fasilitas per kecamatan"""
     where_clause = "WHERE k.nama_kecamatan = :kec" if kecamatan != "Semua Kecamatan" else ""
     sql = text(
         f"""
@@ -261,7 +253,7 @@ def query_jaringan_jalan(
     kecamatan: str,
     kelas_jalan: list[str],
 ) -> gpd.GeoDataFrame:
-    """Ambil jaringan jalan dari PostGIS dengan filter kecamatan (ST_Intersects) & kelas jalan."""
+    """Ambil jaringan jalan dari PostGIS dengan filter kecamatan & kelas jalan."""
     if not kelas_jalan:
         return gpd.GeoDataFrame(
             columns=["id", "nama_jalan", "kelas_jalan", "tipe_highway", "permukaan", "panjang_m", "kecamatan", "geom"],
@@ -301,7 +293,7 @@ def query_jaringan_jalan(
 
 
 def query_jalan_summary(engine: Engine, kecamatan: str) -> tuple[int, float]:
-    """Hitung jumlah segmen & panjang total (km) jaringan jalan per wilayah secara ringan."""
+    """Hitung jumlah segmen & panjang total (km) jaringan jalan per wilayah """
     if kecamatan != "Semua Kecamatan":
         sql = text(
             """
@@ -325,7 +317,7 @@ def query_faskes(
     kecamatan: str,
     jenis_faskes: list[str],
 ) -> gpd.GeoDataFrame:
-    """Ambil fasilitas kesehatan terfilter melalui ST_Intersects dengan batas_kecamatan."""
+    """Ambil fasilitas kesehatan terfilter dengan batas_kecamatan."""
     if not jenis_faskes:
         return gpd.GeoDataFrame(
             columns=["id", "nama", "jenis_faskes", "operator", "alamat", "kecamatan", "asal_geometri", "latitude", "longitude", "geom"],
@@ -367,7 +359,7 @@ def query_faskes_buffers(
     jenis_faskes: list[str],
     radius_m: int,
 ) -> gpd.GeoDataFrame:
-    """Bangun poligon buffer radius pelayanan faskes langsung di PostGIS (ST_Buffer geography)."""
+    """Bangun poligon buffer radius pelayanan faskes langsung di PostGIS."""
     if not jenis_faskes or radius_m <= 0:
         return gpd.GeoDataFrame(
             columns=["id", "nama", "jenis_faskes", "kecamatan", "radius_m", "geom"],
@@ -407,7 +399,7 @@ def query_sekolah_with_service_status(
     radius_m: int,
 ) -> gpd.GeoDataFrame:
     """
-    Ambil sekolah terfilter (ST_Intersects) sekaligus evaluasi status cakupan
+    Ambil sekolah terfilter (ST_Intersects) sekaligus
     radius pelayanan fasilitas kesehatan aktif menggunakan ST_DWithin & ST_Distance.
     """
     if not jenjang:
@@ -486,7 +478,7 @@ def query_summary_per_kecamatan(
     jenis_faskes: list[str],
     radius_m: int,
 ) -> pd.DataFrame:
-    """Query agregasi dinamis COUNT + ST_Intersects + ST_DWithin per kecamatan."""
+    """Query COUNT + ST_Intersects + ST_DWithin per kecamatan."""
     params: dict[str, Any] = {
         "jenjang": list(jenjang) if jenjang else ["__NONE__"],
         "jenis_faskes": list(jenis_faskes) if jenis_faskes else ["__NONE__"],

@@ -1317,7 +1317,7 @@ def main() -> None:
                 st.session_state["cb_faskes"] = f
                 st.session_state["cb_jalan"] = j
 
-        # Slot header & status chip (diisi setelah query selesai agar angka 100% sinkron)
+        # Slot header & status chip 
         top_summary_slot = st.container()
 
         # Area Peta Full-Width + Floating Panel Kanan (Kontrol Peta | Daftar Fasilitas)
@@ -1325,7 +1325,7 @@ def main() -> None:
             map_canvas_slot = st.container(key="map_canvas_layer")
             floating_panel_slot = st.container(key="map_floating_panel")
 
-        # 1. Render 4 outline filter layer di dalam floating panel (sub-opsi muncul saat checkmark aktif)
+        # 1. Render 4 outline filter layer di dalam floating panel 
         with floating_panel_slot:
             tab_ctrl, tab_list = st.tabs(["Kontrol Peta", "Daftar Fasilitas"])
 
@@ -1372,7 +1372,7 @@ def main() -> None:
                         else:
                             jenjang_sel = list(st.session_state["saved_jenjang"])
 
-                    # Outline 3: Fasilitas Kesehatan (+ Radius Pelayanan 0–3.000 m; 0 m otomatis mati)
+                    # Outline 3: Fasilitas Kesehatan 
                     with st.container(key="ctrl_box_faskes", border=True):
                         show_faskes = st.checkbox("Fasilitas Kesehatan", key="cb_faskes")
                         if show_faskes:
@@ -1536,7 +1536,7 @@ def main() -> None:
         with st.container(key="js_flyto_bridge"):
             mount_instant_flyto_bridge()
 
-        # 5. Isi Legenda Vertikal Dinamis di Tab 1 (Hanya tampil untuk layer yang sedang dinyalakan)
+        # 5. Isi Legenda Vertikal Dinamis di Tab 1 
         with legend_slot:
             render_vertical_legend(
                 show_faskes=show_faskes,
@@ -1550,7 +1550,7 @@ def main() -> None:
                 show_batas=show_batas,
             )
 
-        # 6. Isi Daftar Fasilitas & Unduh CSV/GeoJSON di Tab 2 (Daftar Fasilitas)
+        # 6. Isi Daftar Fasilitas & Unduh CSV/GeoJSON di Tab 2 
         with daftar_slot:
             if search_query:
                 if st.button("Reset Pencarian", width="stretch"):
@@ -1626,7 +1626,7 @@ def main() -> None:
                     )
                 st.caption(f"Siap diunduh: **{len(export_gdf)} fitur** (EPSG:4326).")
 
-        # 7. Baris 4 Kartu Statistik Dinamis di Bawah Peta (Selalu Terlihat Jelas)
+        # 7. Baris 4 Kartu Statistik Dinamis di Bawah Peta 
         faskes_breakdown = (
             ", ".join(f"{k}: {v}" for k, v in faskes_gdf["jenis_faskes"].value_counts().items())
             if n_faskes > 0
@@ -1664,7 +1664,7 @@ def main() -> None:
             """
         )
 
-        # 8. Direktori Interaktif 4 Dataset Spasial (Klik kartu -> tampilkan hanya layer terkait di peta)
+        # 8. Direktori Interaktif 4 Dataset Spasial 
         if show_jalan and not jalan_gdf.empty:
             card_jalan_seg = len(jalan_gdf)
             card_jalan_km = float(jalan_gdf["panjang_m"].sum()) / 1000.0
@@ -1763,7 +1763,7 @@ def main() -> None:
             """
         )
 
-        # Tombol pemicu tersembunyi (in-place via WebSocket Streamlit, tanpa full-page reload)
+        # Tombol pemicu tersembunyi 
         with st.container(key="sector_preset_triggers"):
             for _preset_key in ("faskes", "sekolah", "jalan", "batas", "semua"):
                 st.button(
@@ -1775,7 +1775,7 @@ def main() -> None:
         return
 
     # =========================================================================
-    # HALAMAN 2: ANALISIS SPASIAL (?page=analisis) — FILTER INLINE TANPA SIDEBAR DESKTOP
+    # HALAMAN 2: ANALISIS SPASIAL 
     # =========================================================================
     if current_page == "analisis":
         render_subpage_navbar("analisis")
@@ -1789,7 +1789,7 @@ def main() -> None:
             """
         )
 
-        # Panel Filter Horizontal Inline (menggantikan sidebar pada desktop & responsif di mobile)
+        # Panel Filter Horizontal Inline
         with st.container(key="analisis_filter_bar"):
             fc1, fc2, fc3, fc4 = st.columns([1.15, 1.35, 1.35, 1.35], gap="medium")
             with fc1:

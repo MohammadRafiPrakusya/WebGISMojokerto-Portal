@@ -176,7 +176,7 @@ h1, h2, h3, h4,
         fill: #FFFFFF !important;
     }
 
-    /* Tombol buka sidebar di pojok kiri atas mobile: bersih tanpa kotak/outline */
+    /* Tombol buka sidebar di pojok kiri atas*/
     button[data-testid="stExpandSidebarButton"],
     button[data-testid="collapsedControl"],
     div[data-testid="stSidebarCollapsedControl"] button,
@@ -367,7 +367,7 @@ div[data-testid="stTextInput"] input:focus {
 }
 
 /* ----------------------------------------------------------------------------
- * HALAMAN UTAMA (HOME) — SATU HALAMAN PENUH 100VH
+ * HALAMAN UTAMA (HOME) 
  * ---------------------------------------------------------------------------- */
 .home-hero-fullscreen {
     position: relative;
@@ -394,7 +394,7 @@ div[data-testid="stTextInput"] input:focus {
     z-index: 1;
 }
 
-/* Wrapper Header Terpadu pada Halaman Utama (Home) */
+/* Wrapper Header pada Halaman Utama (Home) */
 .home-header-shell {
     position: relative;
     z-index: 20;
@@ -405,7 +405,7 @@ div[data-testid="stTextInput"] input:focus {
     box-sizing: border-box;
 }
 
-/* Header Terpadu Web — Struktur Identik di Semua Halaman */
+/* Header Terpadu Web */
 .site-header-wrap {
     position: relative;
     width: 100%;
@@ -414,7 +414,7 @@ div[data-testid="stTextInput"] input:focus {
     margin-bottom: 1rem;
 }
 
-/* Varian Transparan (Halaman Beranda) */
+/* Transparan Halaman Beranda */
 .site-header-wrap.header-transparent {
     background: transparent;
     border: none;
@@ -426,7 +426,7 @@ div[data-testid="stTextInput"] input:focus {
     display: none;
 }
 
-/* Varian Ber-Background (Selain Halaman Beranda: Peta, Analisis, Sumber Data) */
+/* Varian Ber-Background  */
 .site-header-wrap.header-filled {
     background-image: var(--hero-bg-image);
     background-size: cover;
@@ -497,7 +497,7 @@ div[data-testid="stTextInput"] input:focus {
     color: rgba(255, 255, 255, 0.88);
 }
 
-/* Navigasi Utama Atas (Transparan saat diam, muncul background saat hover/ditekan) */
+/* Navigasi Utama Atas */
 .top-nav-links {
     display: flex;
     flex-wrap: wrap;
@@ -551,7 +551,7 @@ div[data-testid="stTextInput"] input:focus {
     border-radius: var(--radius-default);
 }
 
-/* Hero Center Area (Frosted Panel 50% + 3 KPIs) */
+/* Hero Center */
 .hero-center-wrap {
     position: relative;
     z-index: 10;
@@ -797,7 +797,7 @@ h1.hero-headline {
 }
 
 /* ----------------------------------------------------------------------------
- * POPUP MODAL ANGGOTA KELOMPOK (BUKA / TUTUP VIA CSS :target TANPA RELOAD)
+ * POPUP MODAL ANGGOTA KELOMPOK
  * ---------------------------------------------------------------------------- */
 .team-modal-overlay {
     position: fixed;
@@ -1010,7 +1010,7 @@ h1.hero-headline {
 }
 
 /* ----------------------------------------------------------------------------
- * PETA FULL-WIDTH + FLOATING CONTROL CARD (SESUAI REFERENSI GAMBAR)
+ * PETA FULL-WIDTH + FLOATING CONTROL CARD 
  * ---------------------------------------------------------------------------- */
 .st-key-map_workspace {
     position: relative !important;
@@ -1040,7 +1040,7 @@ h1.hero-headline {
     border: none !important;
 }
 
-/* Desktop Floating Card di Sisi Kanan Peta (Persis Gaya Referensi) */
+/* Desktop Floating Card di Sisi Kanan Peta */
 @media (min-width: 901px) {
     .st-key-map_workspace {
         min-height: 670px !important;
@@ -1067,7 +1067,7 @@ h1.hero-headline {
     }
 }
 
-/* Mobile: Panel Kontrol menumpuk rapi di bawah peta */
+/* Mobile: Panel Kontrol di bawah peta */
 @media (max-width: 900px) {
     .st-key-map_canvas_layer iframe[data-testid="stCustomComponentV1"],
     .st-key-map_canvas_layer iframe[title*="folium"] {
@@ -1085,7 +1085,7 @@ h1.hero-headline {
     }
 }
 
-/* Styling Tab di Dalam Floating Card ("Kontrol Peta" | "Daftar Fasilitas") */
+/* Styling Tab di Dalam Floating Card */
 .st-key-map_floating_panel div[data-testid="stTabs"] [role="tablist"],
 .st-key-map_floating_panel div[data-testid="stTabs"] div[data-baseweb="tab-list"] {
     display: flex !important;
@@ -1405,7 +1405,7 @@ h1.hero-headline {
     margin-bottom: 0.65rem;
 }
 
-/* Sembunyikan iframe bridge JS 0-px tanpa display:none agar script selalu aktif di browser mobile */
+/* Sembunyikan iframe bridge JS 0-px tanpa display */
 .st-key-js_flyto_bridge,
 div[data-testid="stElementContainer"]:has(iframe[height="0"]),
 div[data-testid="stElementContainer"]:has(iframe[data-testid="stIFrame"]) {
