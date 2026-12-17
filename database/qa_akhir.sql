@@ -1,6 +1,5 @@
 -- =============================================================================
--- Quality Assurance Akhir (qa_akhir.sql) - Proyek WebGIS IIG Kota Mojokerto
--- Database : iig_mojokerto (PostgreSQL + PostGIS)
+-- Quality Assurance Akhir - Proyek WebGIS IIG Kota Mojokerto
 -- Tujuan   : Verifikasi otomatis versi DB, jumlah baris, SRID 4326, tipe
 --            geometri, validitas geometri, PK/FK/CHECK, GiST Index, integritas
 --            relasi spasial, dan kelengkapan 7 elemen metadata.

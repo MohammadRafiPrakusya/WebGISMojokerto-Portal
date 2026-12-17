@@ -1,9 +1,3 @@
-# Panduan Layanan Geospasial GeoServer (WMS, WMTS, dan WFS) & Uji Klien QGIS
-
-Dokumen ini mendokumentasikan konfigurasi **GeoServer 2.28.6** lokal, daftar endpoint layanan OGC (**WMS**, **WMTS**, dan **WFS**), simbolisasi **SLD**, serta langkah dan hasil pengujian interoperabilitas pada **QGIS 3.44.10** untuk proyek WebGIS **Infrastruktur Informasi Geospasial (IIG) — Kota Mojokerto**.
-
----
-
 ## 1. Informasi Server & Konfigurasi Koneksi
 
 | Komponen | Nilai Konfigurasi |
@@ -85,24 +79,3 @@ Seluruh empat tabel spasial utama dari database PostGIS `iig_mojokerto` telah di
    - Klik kanan layer `mojokerto_iig:faskes` → **Open Attribute Table** (atau gunakan alat **Identify Features**) untuk memverifikasi atribut (`id`, `nama`, `jenis_faskes`, `operator`, `alamat`, `kecamatan`, `asal_geometri`, `sumber`).
 
 ---
-
-## 5. Hasil Pengujian Aktual (OGC HTTP & Mesin QGIS 3.44.10)
-
-Pengujian otomatis telah dijalankan menggunakan `scripts/04_configure_geoserver.py` (verifikasi HTTP OGC) dan `scripts/05_test_qgis_wms_wfs.py` (eksekusi nyata melalui `QgsApplication`, `QgsRasterLayer`, dan `QgsVectorLayer` pada **QGIS 3.44.10**):
-
-| Uji Interoperabilitas | Target Layer / Endpoint | Status | Bukti Hasil Aktual |
-|---|---|---|---|
-| WMS 1.3.0 `GetCapabilities` | `/mojokerto_iig/wms` | **LULUS** | HTTP 200 (237.848 bytes), seluruh 4 layer terdeteksi |
-| WMS 1.1.1 `GetMap` PNG | 4 layer komposit + SLD | **LULUS** | Gambar PNG valid (`geoserver/wms_preview_mojokerto.png`, 327 KB) |
-| WMTS 1.0.0 `GetCapabilities` | `/gwc/service/wmts` | **LULUS** | HTTP 200 (585.819 bytes), tile set `EPSG:4326` aktif |
-| WFS 2.0.0 `GetFeature` JSON | 4 layer (`batas_kecamatan`, `faskes`, `sekolah`, `jaringan_jalan`) | **LULUS** | Jumlah fitur identik dengan PostGIS: `3`, `10`, `29`, `2.302` |
-| QGIS Provider `wms` | 4 layer WMS + 1 layer WMTS | **LULUS** | `isValid() == True` untuk seluruh 5 layer raster/tile |
-| QGIS Provider `WFS` + Atribut | `batas_kecamatan` (3), `faskes` (10), `sekolah` (29) | **LULUS** | `isValid() == True`, seluruh kolom atribut terbaca penuh |
-| Render Peta & Proyek QGIS | `uji_layanan_mojokerto.qgz` | **LULUS** | Tersimpan di `geoserver/uji_layanan_mojokerto.qgz` & `docs/screenshots/06_qgis_wms_wfs_render.png` |
-
-Bukti mentah hasil pengujian tersimpan pada:
-- `geoserver/ogc_verification.json`
-- `geoserver/qgis_verification.json`
-- `geoserver/wms_preview_mojokerto.png`
-- `docs/screenshots/05_geoserver_layers.png`
-- `docs/screenshots/06_qgis_wms_wfs_render.png`

@@ -6,7 +6,7 @@
 
 -- =============================================================================
 -- QUERY 1: Perhitungan Jumlah Fasilitas (Sekolah & Faskes) per Kecamatan
---          menggunakan agregasi COUNT dan operator spasial ST_Intersects
+--          menggunakan COUNT dan ST_Intersects
 -- =============================================================================
 WITH sekolah_per_kec AS (
     SELECT
@@ -57,7 +57,6 @@ ORDER BY total_fasilitas_publik DESC, k.nama_kecamatan ASC;
 -- =============================================================================
 -- QUERY 2: Filter Fasilitas (Sekolah & Faskes) Berdasarkan Kecamatan Tertentu
 --          menggunakan ST_Intersects terhadap poligon batas_kecamatan
---          (Contoh demonstrasi: Kecamatan 'Magersari')
 -- =============================================================================
 SELECT
     'Sekolah' AS tipe_fasilitas,
@@ -94,7 +93,7 @@ ORDER BY tipe_fasilitas, kategori, nama;
 -- =============================================================================
 -- QUERY 3A: Analisis Radius Pelayanan Fasilitas Kesehatan (ST_DWithin 1000 m)
 --           Daftar pasangan sekolah yang berada dalam radius 1000 meter dari
---           fasilitas kesehatan beserta jarak geodesik akurat (meter)
+--           fasilitas kesehatan beserta jarak
 -- =============================================================================
 SELECT
     s.id AS sekolah_id,
@@ -143,8 +142,8 @@ GROUP BY k.nama_kecamatan
 ORDER BY persentase_terlayani DESC NULLS LAST, k.nama_kecamatan;
 
 -- =============================================================================
--- QUERY 4 (Bonus - Slide Tema A): Analisis Konektivitas Fasilitas Kesehatan
---          terhadap Jaringan Jalan Terdekat (KNN operator <-> + ST_Distance)
+-- QUERY 4 : Analisis Konektivitas Fasilitas Kesehatan
+--           terhadap Jaringan Jalan Terdekat (KNN operator <-> + ST_Distance)
 -- =============================================================================
 SELECT
     f.id AS faskes_id,

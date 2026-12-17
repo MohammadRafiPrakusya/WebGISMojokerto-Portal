@@ -20,6 +20,5 @@ Thumbs.db
 *.tmp
 *.log
 home
-
-# Laporan & dokumentasi lokal
 docs/
+scripts/
